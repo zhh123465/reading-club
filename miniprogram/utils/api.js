@@ -1,5 +1,3 @@
-const app = getApp()
-
 function call(action, data = {}) {
   const a = getApp()
   if (!a.globalData.envReady) {
