@@ -1,0 +1,66 @@
+<view class="page" wx:if="{{note}}">
+  <view class="detail">
+    <view class="row gap8">
+      <view class="avatar">{{note.name[0]}}</view>
+      <view class="grow">
+        <view class="d-name">{{note.name}}</view>
+        <view class="tiny">{{note.roleText}} · {{note.branch}} · {{timeText}}</view>
+      </view>
+      <text class="tiny" bindtap="report">举报</text>
+    </view>
+
+    <view wx:if="{{note.bookTitle}}" class="book-chip" bindtap="goBook">
+      《{{note.bookTitle}}》<text wx:if="{{note.chapterTitle}}"> · {{note.chapterTitle}}</text>
+      <text class="red"> ›</text>
+    </view>
+
+    <view wx:if="{{note.quote}}" class="d-quote">{{note.quote}}</view>
+
+    <view class="d-body">{{note.thought}}</view>
+
+    <view wx:if="{{note.review}}" class="review-card">
+      <view class="row gap8">
+        <view class="stamp">点评</view>
+        <view class="grow">
+          <view class="rc-name">{{note.review.by}}</view>
+          <view class="tiny">{{note.review.role}} · {{reviewTime}}</view>
+        </view>
+      </view>
+      <view class="rc-text">{{note.review.text}}</view>
+    </view>
+
+    <view class="interact">
+      <view class="act" bindtap="onLike">
+        <text class="{{note.liked ? 'red' : ''}}">{{note.liked ? '已赞' : '赞'}}</text>
+        <text>{{note.likeCount}}</text>
+      </view>
+      <view class="act"><text>评</text><text>{{note.commentCount + comments.length}}</text></view>
+      <view class="act" bindtap="report"><text>举报</text></view>
+    </view>
+
+    <view class="cmt-head">评论 {{comments.length}}</view>
+    <view wx:if="{{comments.length === 0}}" class="empty">还没有评论，说点什么</view>
+    <view class="cmt" wx:for="{{comments}}" wx:key="_id">
+      <view class="avatar avatar-sm">{{item.name[0]}}</view>
+      <view class="grow">
+        <view class="cmt-name">{{item.name}}</view>
+        <view class="cmt-text">{{item.text}}</view>
+        <view class="tiny mt8">{{item.timeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 160rpx"></view>
+
+  <view class="input-bar">
+    <input
+      class="input grow"
+      value="{{input}}"
+      placeholder="说点什么…"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="submit"
+    />
+    <view class="btn btn-primary btn-sm" bindtap="submit">发送</view>
+  </view>
+</view>

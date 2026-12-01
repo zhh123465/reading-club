@@ -1,0 +1,31 @@
+<view class="nc card {{compact ? 'nc-compact' : ''}}" bindtap="open">
+  <view class="nc-head">
+    <view class="avatar avatar-sm">{{note.name[0]}}</view>
+    <view class="grow">
+      <view class="nc-name">{{note.name}}</view>
+      <view class="nc-meta">{{note.roleText}} · {{note.branch}} · {{timeText}}</view>
+    </view>
+    <view wx:if="{{note.featured}}" class="badge badge-gold">精选</view>
+  </view>
+
+  <view wx:if="{{note.quote}}" class="quote-line nc-quote">{{note.quote}}</view>
+
+  <view class="nc-text clamp3">{{note.thought}}</view>
+
+  <view wx:if="{{note.review}}" class="nc-review">
+    <view class="stamp stamp-sm">点评</view>
+    <view class="grow">
+      <view class="nc-rname">{{note.review.by}} · {{note.review.role}}</view>
+      <view class="nc-rtxt clamp2">{{note.review.text}}</view>
+    </view>
+  </view>
+
+  <view class="nc-foot">
+    <view class="nc-act" catchtap="onLike">
+      <text class="nc-ico {{note.liked ? 'liked' : ''}}">赞</text>
+      <text>{{note.likeCount}}</text>
+    </view>
+    <view class="nc-act"><text class="nc-ico">评</text><text>{{note.commentCount}}</text></view>
+    <view class="nc-book ellipsis">《{{note.bookTitle}}》</view>
+  </view>
+</view>

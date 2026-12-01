@@ -1,0 +1,9 @@
+{
+  "name": "seed",
+  "version": "0.1.0",
+  "description": "薪火书阁初始化数据",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

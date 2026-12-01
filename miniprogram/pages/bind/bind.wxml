@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="wrap mt16">
+    <view class="h1">欢迎来到薪火书阁</view>
+    <view class="body mt8">首次使用需要核对身份。信息只用于内容归属和学习档案，不会对外展示学号。</view>
+
+    <view class="field mt16">
+      <view class="label">姓名</view>
+      <input class="input" value="{{name}}" placeholder="真实姓名" bindinput="onName" />
+    </view>
+
+    <view class="field">
+      <view class="label">学号</view>
+      <input class="input" type="number" value="{{studentNo}}" placeholder="用于与学院名单核对" bindinput="onNo" />
+    </view>
+
+    <view class="field">
+      <view class="label">所在支部</view>
+      <picker mode="selector" range="{{branches}}" value="{{branchIndex}}" bindchange="onBranch">
+        <view class="input picker">{{branches[branchIndex]}}<text class="tiny">›</text></view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">身份</view>
+      <picker mode="selector" range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="onRole">
+        <view class="input picker">{{roles[roleIndex].label}}<text class="tiny">›</text></view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">邀请码 <text class="tiny">选填，支部发的那一串</text></view>
+      <input class="input" value="{{invite}}" placeholder="没有可不填，等待管理员审核" bindinput="onInvite" />
+    </view>
+
+    <view class="btn btn-primary btn-block mt16" bindtap="submit">完成绑定</view>
+    <view class="tip">群众也可以阅读全部公开笔记、写自己的心得。身份只影响统计口径，不影响阅读权限。</view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+.tabs {
+  display: flex;
+  gap: 44rpx;
+  padding: 0 32rpx;
+  border-bottom: 1rpx solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.tab { font-size: 28rpx; color: var(--ink-3); padding: 22rpx 0; position: relative; }
+.tab-on { color: var(--ink); font-weight: 600; }
+.tab-on::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1rpx;
+  height: 4rpx;
+  background: var(--red);
+  border-radius: 2rpx;
+}
+.sk { height: 260rpx; margin-bottom: 22rpx; }

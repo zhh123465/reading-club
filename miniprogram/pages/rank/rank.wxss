@@ -1,0 +1,65 @@
+.ranges { display: flex; gap: 16rpx; padding: 24rpx 32rpx 8rpx; }
+.range {
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 1rpx solid var(--line);
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+.range-on { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+
+.dims { display: flex; gap: 40rpx; padding: 20rpx 32rpx 0; }
+.dim { font-size: 26rpx; color: var(--ink-3); padding-bottom: 12rpx; }
+.dim-on { color: var(--ink); font-weight: 600; border-bottom: 4rpx solid var(--red); }
+
+.list { padding: 12rpx 32rpx 0; }
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.rank-me { background: var(--red-soft); border-radius: 14rpx; padding-left: 16rpx; padding-right: 16rpx; }
+.rank-n {
+  width: 48rpx;
+  text-align: center;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 30rpx;
+  color: var(--ink-3);
+  flex: none;
+}
+.rank-top { color: var(--red); font-weight: 700; }
+.rank-name { font-size: 28rpx; font-weight: 600; }
+.rank-r { text-align: right; }
+.rank-p { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 32rpx; font-weight: 600; }
+
+.branch-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 28rpx;
+}
+
+.hot { padding: 8rpx 28rpx; }
+.hot-row { display: flex; gap: 18rpx; padding: 20rpx 0; border-bottom: 1rpx solid var(--line); font-size: 26rpx; }
+.hot-row:last-child { border: none; }
+.hot-i { width: 32rpx; color: var(--ink-3); font-family: "Songti SC", serif; }
+
+.note { margin-top: 24rpx; font-size: 22rpx; color: var(--ink-3); line-height: 1.7; }
+
+.my-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid var(--line);
+}
+.my-rank { font-weight: 600; color: var(--red); }
+.my-p { margin-left: auto; font-size: 24rpx; color: var(--ink-3); }

@@ -1,0 +1,2 @@
+.picker { display: flex; align-items: center; justify-content: space-between; }
+.tip { margin-top: 24rpx; font-size: 22rpx; color: var(--ink-3); line-height: 1.7; }

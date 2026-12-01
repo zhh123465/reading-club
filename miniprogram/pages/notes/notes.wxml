@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{tab === item.key ? 'tab-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="wrap">
+    <view class="skeleton sk" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty">
+    这里还没有笔记{{tab === 'branch' ? '，本支部等你第一篇' : ''}}
+  </view>
+
+  <view wx:else class="wrap mt16">
+    <note-card wx:for="{{list}}" wx:key="_id" note="{{item}}" bind:like="onLike" />
+  </view>
+
+  <view class="write-fab" bindtap="goWrite">写笔记</view>
+  <view style="height: 140rpx"></view>
+</view>

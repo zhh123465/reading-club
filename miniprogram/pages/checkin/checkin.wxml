@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="head">
+    <view class="today-n">{{durationText}}</view>
+    <view class="small">今日阅读时长 · 连续 {{streak}} 天</view>
+    <view class="row gap8 mt16">
+      <view class="badge badge-gold">积分 {{points}}</view>
+      <view class="badge badge-role" bindtap="goRank">看排行榜 ›</view>
+    </view>
+  </view>
+
+  <view class="cal card">
+    <view class="cal-row">
+      <view class="cal-i" wx:for="{{days}}" wx:key="date">
+        <view class="cal-l">{{item.label}}</view>
+        <view class="cal-d {{item.checked ? 'cal-on' : ''}} {{item.today ? 'cal-today' : ''}}">
+          {{item.checked ? '✓' : ''}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view class="btn {{checked ? 'btn-plain' : canCheckin ? 'btn-primary' : 'btn-ghost'}} btn-block mt16" bindtap="doCheckin">
+      {{checked ? '今日已签到' : canCheckin ? '签到 +2 积分' : '阅读满 10 分钟可签到'}}
+    </view>
+    <view class="hint">签到不是目的。今天读了几页、写了几句话，比一个对勾更重要。</view>
+
+    <view class="sec-head"><text class="t">怎么算有效阅读</text></view>
+    <view class="rules card">
+      <view class="rule"><text class="rule-n">1</text><text class="grow">只在阅读器页面停留时计时，退出即停。</text></view>
+      <view class="rule"><text class="rule-n">2</text><text class="grow">每 30 秒上报一次，3 分钟无滚动或点击自动暂停。</text></view>
+      <view class="rule"><text class="rule-n">3</text><text class="grow">单日最多计 4 小时，超出不再计分。</text></view>
+      <view class="rule"><text class="rule-n">4</text><text class="grow">每 10 分钟 1 积分，每日最多 12 分；写笔记、被点评另计。</text></view>
+    </view>
+
+    <view class="btn btn-ghost btn-block mt16" bindtap="goRead">去读 10 分钟</view>
+  </view>
+</view>

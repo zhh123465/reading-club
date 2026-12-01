@@ -1,0 +1,36 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin: 20rpx 32rpx 22rpx;
+  padding: 0 24rpx;
+  height: 76rpx;
+  background: #fff;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+}
+.s-ico { font-size: 24rpx; color: var(--ink-3); }
+.search input { font-size: 28rpx; }
+
+.chips { white-space: nowrap; padding: 0 32rpx 22rpx; }
+
+.banner {
+  display: flex;
+  align-items: center;
+  margin: 0 32rpx 8rpx;
+  padding: 26rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #F7EDE9, #F3EBDD);
+  border: 1rpx solid var(--red-line);
+}
+
+.list { padding: 0 32rpx; }
+.book-row {
+  display: flex;
+  gap: 24rpx;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.b-title { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+
+.sk-row { height: 172rpx; margin-bottom: 20rpx; }

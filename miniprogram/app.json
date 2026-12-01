@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/library/library",
+    "pages/notes/notes",
+    "pages/me/me",
+    "pages/book/book",
+    "pages/reader/reader",
+    "pages/note-edit/note-edit",
+    "pages/note/note",
+    "pages/campaign/campaign",
+    "pages/checkin/checkin",
+    "pages/rank/rank",
+    "pages/bind/bind",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FAF6EE",
+    "navigationBarTitleText": "薪火书阁",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF6EE"
+  },
+  "tabBar": {
+    "color": "#6F675D",
+    "selectedColor": "#9E2A24",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/library/library", "text": "书库" },
+      { "pagePath": "pages/notes/notes", "text": "笔记" },
+      { "pagePath": "pages/me/me", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="search">
+    <text class="s-ico">搜</text>
+    <input
+      class="grow"
+      value="{{keyword}}"
+      placeholder="搜书名、作者或主题"
+      confirm-type="search"
+      bindinput="onSearch"
+      bindconfirm="onSearchConfirm"
+    />
+    <text wx:if="{{keyword}}" class="tiny" bindtap="clearSearch">清空</text>
+  </view>
+
+  <scroll-view class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{cats}}"
+      wx:key="*this"
+      class="chip {{cat === item ? 'chip-on' : ''}}"
+      data-cat="{{item}}"
+      bindtap="onCat"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="banner" bindtap="goCampaign">
+    <view class="grow">
+      <view class="h3">组织书单 · 2026 秋季</view>
+      <view class="tiny">学院党委推荐 · 共 18 本</view>
+    </view>
+    <text class="red">›</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="wrap">
+    <view class="skeleton sk-row" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty">
+    没有找到，试试换一个关键词
+  </view>
+
+  <view wx:else class="list">
+    <view class="book-row" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goBook">
+      <book-cover book="{{item}}" size="cover-sm" />
+      <view class="grow">
+        <view class="b-title">{{item.title}}</view>
+        <view class="tiny">{{item.author}} · {{item.publisher}}</view>
+        <view class="row gap8 mt8">
+          <text class="badge {{item.sourceClass}}">{{item.sourceText}}</text>
+          <text class="badge badge-role">{{item.category}}</text>
+        </view>
+        <view class="tiny mt8">{{item.noteCount || 0}} 篇笔记</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

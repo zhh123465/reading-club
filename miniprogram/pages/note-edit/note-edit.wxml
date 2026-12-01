@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="wrap mt16">
+
+    <view class="field">
+      <view class="label">关联书目</view>
+      <view class="linkbook" bindtap="chooseBook">
+        <view class="grow">
+          <view wx:if="{{bookTitle}}" class="h3">{{bookTitle}}</view>
+          <view wx:else class="h3 muted">选择一本书（选填）</view>
+          <view wx:if="{{chapterTitle}}" class="tiny">{{chapterTitle}}</view>
+        </view>
+        <text class="tiny red">{{bookTitle ? '更换' : '选择'}}</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">摘录 <text class="tiny">选填，一段话就好</text></view>
+      <textarea
+        class="textarea textarea-quote"
+        value="{{quote}}"
+        maxlength="200"
+        placeholder="把书里打动你的那句话抄下来"
+        bindinput="onQuote"
+        auto-height
+      />
+      <view class="counter">{{quote.length}} / {{quoteMax}}</view>
+    </view>
+
+    <view class="field">
+      <view class="label">我的想法</view>
+      <textarea
+        class="textarea"
+        value="{{thought}}"
+        maxlength="500"
+        placeholder="为什么这句话打动你？和你自己的经历有什么关系？"
+        bindinput="onThought"
+      />
+      <view class="counter">{{thought.length}} / {{thoughtMax}}</view>
+    </view>
+
+    <view class="field">
+      <view class="label">配图 <text class="tiny">选填，最多 3 张</text></view>
+      <view class="imgs">
+        <view class="img" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="img-x" data-i="{{index}}" catchtap="removeImage">×</view>
+        </view>
+        <view wx:if="{{images.length < 3}}" class="img-add" bindtap="chooseImage">+</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">谁可以看到</view>
+      <view class="vis">
+        <view class="vis-i {{visibility === 'all' ? 'vis-on' : ''}}" data-v="all" bindtap="setVis">全院</view>
+        <view class="vis-i {{visibility === 'branch' ? 'vis-on' : ''}}" data-v="branch" bindtap="setVis">仅本支部</view>
+        <view class="vis-i {{visibility === 'self' ? 'vis-on' : ''}}" data-v="self" bindtap="setVis">仅自己</view>
+      </view>
+    </view>
+
+    <view class="tip">发布后自动审核，通常几秒内完成。请写自己的真实想法。</view>
+    <view style="height: 180rpx"></view>
+  </view>
+
+  <view class="fixed-bottom">
+    <view class="btn btn-primary btn-block {{submitting ? 'btn-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '发布中…' : '发布笔记（+5 积分）'}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,69 @@
+<view class="page has-bar">
+  <view wx:if="{{loading}}" class="wrap mt16">
+    <view class="skeleton" style="height: 300rpx"></view>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <book-cover book="{{book}}" size="cover-lg" />
+      <view class="grow">
+        <view class="h2">{{book.title}}</view>
+        <view class="small mt8">{{book.author}}</view>
+        <view class="small">{{book.publisher}} · {{book.year}}</view>
+        <view wx:if="{{book.isbn}}" class="tiny mt8">ISBN {{book.isbn}}</view>
+        <view class="mt12">
+          <text class="badge {{book.sourceType === 'full' ? 'badge-full' : book.sourceType === 'library' ? 'badge-lib' : 'badge-idx'}}">{{sourceText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="src">
+      <text class="src-k">来源</text>
+      <text class="src-v">{{book.sourceNote}}</text>
+    </view>
+
+    <view class="wrap">
+      <view class="body">{{book.intro}}</view>
+    </view>
+
+    <view wx:if="{{book.chapters.length}}" class="wrap">
+      <view class="sec-head">
+        <text class="t">目录</text>
+        <text class="m">{{book.chapters.length}} 章</text>
+      </view>
+      <view class="toc">
+        <view
+          class="toc-item"
+          wx:for="{{book.chapters}}"
+          wx:key="idx"
+          data-idx="{{item.idx}}"
+          bindtap="openChapter"
+        >
+          <text class="toc-n">{{item.idx < 10 ? '0' + item.idx : item.idx}}</text>
+          <text class="grow">{{item.title}}</text>
+          <text class="tiny">{{item.minutes}} 分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{notes.length}}" class="wrap">
+      <view class="sec-head">
+        <text class="t">相关笔记</text>
+        <text class="m">{{book.noteCount || notes.length}} 篇</text>
+      </view>
+      <note-card wx:for="{{notes}}" wx:key="_id" note="{{item}}" compact bind:like="onLike" />
+    </view>
+
+    <view wx:else class="empty">还没有人写这本书的笔记，来做第一个</view>
+
+    <view class="fixed-bottom bar">
+      <view class="shelf" bindtap="toggleShelf">
+        <text class="shelf-ico">{{shelf === 'want' ? '已藏' : '收藏'}}</text>
+      </view>
+      <view class="btn btn-ghost" style="flex: 1" bindtap="writeNote">写笔记</view>
+      <view class="btn btn-primary" style="flex: 1.4" bindtap="startRead">
+        {{book.sourceType === 'full' ? '开始阅读' : '查看借阅方式'}}
+      </view>
+    </view>
+  </block>
+</view>

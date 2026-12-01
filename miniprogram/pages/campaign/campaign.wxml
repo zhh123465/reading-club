@@ -1,0 +1,67 @@
+<view class="page has-bar" wx:if="{{campaign}}">
+  <view class="hero">
+    <view class="tagline">第 3 期 · {{campaign.startAt}} — {{campaign.endAt}}</view>
+    <view class="h1 mt8">《{{campaign.bookTitle}}》<br />{{chapters.length}} 章共读</view>
+    <view class="small mt12">领读人 {{campaign.leader}} · {{campaign.leaderTitle}}</view>
+    <view class="tiny">{{campaign.joined}} 人参与 · {{chapters.length}} 个章节 · {{campaign.events.length}} 场分享会</view>
+  </view>
+
+  <view class="progress-card card">
+    <view class="between">
+      <text class="h3">我的进度 {{campaign.myProgress}} / {{chapters.length}} 章</text>
+      <text class="tiny">本周：第 {{nextIdx}} 章</text>
+    </view>
+    <view class="bar"><view class="bar-in" style="width: {{campaign.myProgress / chapters.length * 100}}%"></view></view>
+    <view class="between mt12">
+      <text class="tiny">支部平均完成率</text>
+      <text class="tiny">{{campaign.branchRate}}%</text>
+    </view>
+    <view class="bar bar-green"><view class="bar-in" style="width: {{campaign.branchRate}}%"></view></view>
+  </view>
+
+  <view class="topic" wx:if="{{campaign.topics.length}}" bindtap="goTopic">
+    <view class="tiny">本周话题 · 第 3 周</view>
+    <view class="topic-t">{{campaign.topics[0].title}}</view>
+    <view class="between">
+      <text class="tiny">{{campaign.topics[0].noteCount}} 篇笔记 · {{campaign.topics[0].commentCount}} 条讨论</text>
+      <text class="tiny red">参与讨论 ›</text>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view class="sec-head">
+      <text class="t">章节任务</text>
+      <text class="m">按周解锁</text>
+    </view>
+    <view class="tasks">
+      <view
+        class="task"
+        wx:for="{{chapters}}"
+        wx:key="idx"
+        data-idx="{{item.idx}}"
+        data-done="{{item.idx <= campaign.myProgress}}"
+        bindtap="openChapter"
+      >
+        <view class="ck {{item.idx <= campaign.myProgress ? 'ck-on' : ''}}">{{item.idx <= campaign.myProgress ? '✓' : ''}}</view>
+        <text class="grow {{item.idx <= campaign.myProgress ? 'task-done' : ''}}">{{item.title}}</text>
+        <text class="tiny">第 {{item.idx}} 周</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="event" wx:if="{{campaign.events.length}}">
+    <view class="tiny red">线下分享会</view>
+    <view class="h3 mt8">{{campaign.events[0].title}}</view>
+    <view class="small mt8">{{campaign.events[0].time}} · {{campaign.events[0].place}}</view>
+    <view class="between mt16">
+      <text class="tiny">名额 {{campaign.events[0].capacity}} 人 · 已报名 {{campaign.events[0].signupCount}} 人</text>
+      <view class="btn btn-sm {{campaign.events[0].signed ? 'btn-plain' : 'btn-primary'}}" bindtap="signup">
+        {{campaign.events[0].signed ? '已报名' : '报名'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <view class="btn btn-primary btn-block" bindtap="readNext">继续阅读 · 第 {{nextIdx}} 章</view>
+  </view>
+</view>

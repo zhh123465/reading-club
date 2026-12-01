@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="ranges">
+    <view
+      wx:for="{{ranges}}"
+      wx:key="key"
+      class="range {{range === item.key ? 'range-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="setRange"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="dims">
+    <view class="dim {{dimension === 'person' ? 'dim-on' : ''}}" data-key="person" bindtap="setDim">个人榜</view>
+    <view class="dim {{dimension === 'branch' ? 'dim-on' : ''}}" data-key="branch" bindtap="setDim">支部榜</view>
+  </view>
+
+  <view wx:if="{{dimension === 'person'}}">
+    <view class="list">
+      <view class="rank-row {{item.isMe ? 'rank-me' : ''}}" wx:for="{{list}}" wx:key="name">
+        <view class="rank-n {{index < 3 ? 'rank-top' : ''}}">{{index + 1}}</view>
+        <view class="avatar avatar-sm">{{item.name[0]}}</view>
+        <view class="grow">
+          <view class="rank-name">{{item.name}} <text class="tiny">{{item.roleText}}</text></view>
+          <view class="tiny">{{item.branch}}</view>
+        </view>
+        <view class="rank-r">
+          <view class="rank-p">{{item.points}}</view>
+          <view class="tiny">积分 · {{item.durationText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="list">
+    <view class="branch-row" wx:for="{{branches}}" wx:key="name">
+      <view class="rank-n {{index < 3 ? 'rank-top' : ''}}">{{index + 1}}</view>
+      <text class="grow">{{item.name}}</text>
+      <text class="rank-p">{{item.points}}</text>
+      <text class="tiny">人均</text>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view class="sec-head"><text class="t">本月热门书目</text></view>
+    <view class="hot card">
+      <view class="hot-row" wx:for="{{books}}" wx:key="title">
+        <text class="hot-i">{{index + 1}}</text>
+        <text class="grow">《{{item.title}}》</text>
+        <text class="tiny">{{item.count}} 篇笔记</text>
+      </view>
+    </view>
+
+    <view class="note">
+      榜单只用于鼓励，不作为考核依据。积分按有效阅读、笔记、被点评、打卡计算，
+      异常时长（单日超过 4 小时）不计分。
+    </view>
+  </view>
+
+  <view wx:if="{{me}}" class="my-bar">
+    <text class="tiny">我的排名</text>
+    <text class="my-rank">第 {{me.rank}} 名</text>
+    <text class="my-p">{{me.points}} 积分</text>
+  </view>
+  <view style="height: 140rpx"></view>
+</view>

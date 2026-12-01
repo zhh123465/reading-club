@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "笔记",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "note-card": "/components/note-card/note-card"
+  }
+}

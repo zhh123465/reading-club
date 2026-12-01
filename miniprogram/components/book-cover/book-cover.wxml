@@ -1,0 +1,4 @@
+<view class="cover {{size}} {{book.color || 'c1'}}">
+  <image wx:if="{{book.coverUrl}}" src="{{book.coverUrl}}" mode="aspectFill" />
+  <text class="ct">{{book.title}}</text>
+</view>

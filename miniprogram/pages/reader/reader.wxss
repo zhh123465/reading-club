@@ -1,0 +1,33 @@
+.reader-page { height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+.progress { height: 4rpx; background: var(--paper-2); }
+.progress-in { height: 100%; background: var(--red); transition: width 200ms ease; }
+
+.scroll { flex: 1; }
+
+.reader { padding: 40rpx 44rpx 0; }
+.r-book { font-size: 22rpx; color: var(--red); letter-spacing: 1rpx; margin-bottom: 14rpx; }
+.r-meta { font-size: 22rpx; color: var(--ink-3); margin: 12rpx 0 36rpx; }
+
+.para {
+  font-size: 32rpx;
+  line-height: 2;
+  color: #2B2723;
+  margin-bottom: 30rpx;
+  text-align: justify;
+}
+
+.r-end { text-align: center; font-size: 22rpx; color: var(--ink-3); margin: 50rpx 0 30rpx; letter-spacing: 2rpx; }
+.r-tip { text-align: center; font-size: 22rpx; color: var(--ink-3); margin-top: 24rpx; }
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 104rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(250, 246, 238, 0.97);
+  border-top: 1rpx solid var(--line);
+  flex: none;
+}
+.tool { padding: 16rpx 28rpx; }
+.tool-b { font-size: 26rpx; color: var(--ink-2); }

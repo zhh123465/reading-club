@@ -1,0 +1,35 @@
+.head { display: flex; gap: 28rpx; align-items: center; padding: 44rpx 32rpx 32rpx; }
+
+.archive {
+  position: relative;
+  margin: 0 32rpx;
+  padding: 32rpx;
+  background: linear-gradient(160deg, #FFFDF8, #F7EFE1);
+}
+.abs { position: absolute; right: 28rpx; top: 28rpx; }
+.stats { display: flex; margin: 32rpx 0 20rpx; }
+.stat { flex: 1; text-align: center; border-right: 1rpx solid var(--line); }
+.stat:last-child { border: none; }
+.stat-n {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.arc-meta { padding-top: 16rpx; border-top: 1rpx dashed var(--line); }
+.arc-btns { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.arc-btns .btn { flex: 1; }
+
+.shelf { white-space: nowrap; }
+.shelf-i { display: inline-block; width: 150rpx; margin-right: 24rpx; vertical-align: top; }
+
+.menu { margin-top: 40rpx; background: #fff; border-top: 1rpx solid var(--line); border-bottom: 1rpx solid var(--line); }
+.menu-i {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 32rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.menu-i:last-child { border: none; }
+.menu-k { font-size: 28rpx; }

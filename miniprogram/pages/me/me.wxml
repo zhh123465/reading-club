@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="head">
+    <view class="avatar avatar-lg">{{user.name[0]}}</view>
+    <view class="grow">
+      <view class="h2">{{user.name}}</view>
+      <view class="tiny mt8">{{user.branch}} · {{user.roleText}}</view>
+      <view class="tiny" wx:if="{{user.joinedAt}}">{{user.joinedAt}} 入党</view>
+    </view>
+  </view>
+
+  <view class="archive card">
+    <view class="stamp stamp-light abs">共读</view>
+    <view class="h3">2026 秋季学期学习档案</view>
+    <view class="tiny mt8">2026.09 — 2027.01 · 共 16 周</view>
+    <view class="stats">
+      <view class="stat"><view class="stat-n">{{stats.books}}</view><view class="tiny">读完</view></view>
+      <view class="stat"><view class="stat-n">{{stats.notes}}</view><view class="tiny">笔记</view></view>
+      <view class="stat"><view class="stat-n">{{stats.reviews}}</view><view class="tiny">被点评</view></view>
+      <view class="stat"><view class="stat-n">{{stats.events}}</view><view class="tiny">活动</view></view>
+    </view>
+    <view class="arc-meta">
+      <text class="tiny">累计阅读 {{durationText}} · 连续打卡 {{stats.days}} 天 · {{stats.points}} 积分</text>
+    </view>
+    <view class="arc-btns">
+      <view class="btn btn-ghost btn-sm" bindtap="exportArchive">复制档案</view>
+      <view class="btn btn-primary btn-sm" bindtap="exportArchive">导出明细</view>
+    </view>
+  </view>
+
+  <view class="wrap">
+    <view class="sec-head">
+      <text class="t">我的书架</text>
+      <text class="m">全部 {{shelf.length}} 本 ›</text>
+    </view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="shelf">
+      <view class="shelf-i" wx:for="{{shelf}}" wx:key="bookId" data-id="{{item.bookId}}" bindtap="goBook">
+        <book-cover book="{{item}}" size="cover-sm" />
+        <view class="tiny mt8">{{item.state === 'done' ? '读完' : item.state === 'reading' ? '在读' : '想读'}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="menu">
+    <view class="menu-i" bindtap="goNotes">
+      <text class="menu-k">我的笔记</text>
+      <text class="tiny">{{stats.notes}} 篇 ›</text>
+    </view>
+    <view class="menu-i" bindtap="goCheckin">
+      <text class="menu-k">阅读打卡</text>
+      <text class="tiny">连续 {{stats.days}} 天 ›</text>
+    </view>
+    <view class="menu-i" bindtap="goRank">
+      <text class="menu-k">积分与榜单</text>
+      <text class="tiny">{{stats.points}} 积分 ›</text>
+    </view>
+    <view class="menu-i" wx:if="{{canAdmin}}" bindtap="goAdmin">
+      <text class="menu-k">管理后台</text>
+      <text class="tiny">审核 · 书目 · 数据 ›</text>
+    </view>
+    <view class="menu-i" bindtap="privacy">
+      <text class="menu-k">隐私与协议</text>
+      <text class="tiny">›</text>
+    </view>
+    <view class="menu-i" bindtap="about">
+      <text class="menu-k">关于薪火书阁</text>
+      <text class="tiny">v0.1.0 ›</text>
+    </view>
+  </view>
+
+  <view style="height: 60rpx"></view>
+</view>

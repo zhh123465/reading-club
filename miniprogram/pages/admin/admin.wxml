@@ -1,0 +1,47 @@
+<view class="page" wx:if="{{stats}}">
+  <view class="wrap mt16">
+    <view class="between">
+      <view>
+        <view class="h2">笔记审核</view>
+        <view class="tiny mt8">机审可疑 2 条 · 用户举报 1 条</view>
+      </view>
+      <view class="btn btn-ghost btn-sm" bindtap="exportData">导出</view>
+    </view>
+
+    <view class="kpis">
+      <view class="kpi"><view class="tiny">待审</view><view class="kpi-n">{{stats.pending}}</view></view>
+      <view class="kpi"><view class="tiny">今日发布</view><view class="kpi-n">{{stats.todayNotes}}</view></view>
+      <view class="kpi"><view class="tiny">本周写作者</view><view class="kpi-n">{{stats.weekWriters}}</view></view>
+      <view class="kpi"><view class="tiny">参与率</view><view class="kpi-n">{{stats.branchRate}}%</view></view>
+    </view>
+
+    <view class="queue card">
+      <view class="q-head">待处理（{{queue.length}}）</view>
+      <view wx:if="{{queue.length === 0}}" class="empty">没有待审内容，去喝口水</view>
+      <view class="q-row" wx:for="{{queue}}" wx:key="_id">
+        <view class="avatar avatar-sm">{{item.name[0]}}</view>
+        <view class="grow">
+          <view class="q-who">{{item.name}} · {{item.roleText}} · {{item.branch}}<text class="flag">{{item.flag}}</text></view>
+          <view class="q-txt">{{item.text}}</view>
+        </view>
+        <view class="q-ops">
+          <view class="btn btn-primary btn-sm" data-id="{{item._id}}" data-pass="{{true}}" catchtap="audit">通过</view>
+          <view class="btn btn-ghost btn-sm mt8" data-id="{{item._id}}" data-pass="{{false}}" catchtap="audit">驳回</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sec-head"><text class="t">支部参与率</text><text class="m">本学期 · 按章节完成</text></view>
+    <view class="card dist">
+      <view class="dist-row" wx:for="{{stats.branches}}" wx:key="name">
+        <text class="dist-name">{{item.name}}</text>
+        <view class="dist-bar"><view class="dist-in" style="width: {{item.rate}}%"></view></view>
+        <text class="tiny">{{item.rate}}%</text>
+      </view>
+    </view>
+
+    <view class="note">审核留痕 180 天。下架、禁言、封禁均记录操作人与时间。</view>
+  </view>
+  <view style="height: 60rpx"></view>
+</view>
+<view wx:else class="empty">加载中…</view>

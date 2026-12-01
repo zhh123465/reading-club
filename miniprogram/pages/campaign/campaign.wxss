@@ -1,0 +1,53 @@
+.page.has-bar { padding-bottom: 190rpx; }
+.hero { padding: 40rpx 32rpx 28rpx; }
+.tagline { font-size: 22rpx; color: var(--red); letter-spacing: 2rpx; font-weight: 600; }
+
+.progress-card { margin: 0 32rpx 24rpx; padding: 28rpx; }
+.bar { height: 8rpx; background: var(--paper-2); border-radius: 4rpx; overflow: hidden; margin-top: 20rpx; }
+.bar-in { height: 100%; background: var(--red); }
+.bar-green .bar-in { background: var(--ok); }
+
+.topic {
+  margin: 0 32rpx;
+  padding: 28rpx;
+  background: var(--paper-2);
+  border-radius: 20rpx;
+}
+.topic-t {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 32rpx;
+  line-height: 1.6;
+  margin: 14rpx 0 18rpx;
+}
+
+.tasks { border-top: 1rpx solid var(--line); }
+.task {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  font-size: 28rpx;
+}
+.ck {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: transparent;
+  flex: none;
+}
+.ck-on { background: var(--ok); border-color: var(--ok); color: #fff; }
+.task-done { color: var(--ink-3); text-decoration: line-through; }
+
+.event {
+  margin: 32rpx;
+  padding: 28rpx;
+  background: #fff;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+}

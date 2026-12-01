@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "薪火书阁",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "note-card": "/components/note-card/note-card",
+    "book-cover": "/components/book-cover/book-cover"
+  }
+}
