@@ -27,20 +27,3 @@
 .reco { white-space: nowrap; padding: 0 32rpx; }
 .reco-item { display: inline-block; width: 176rpx; margin-right: 24rpx; vertical-align: top; }
 .reco-t { font-size: 24rpx; line-height: 1.4; margin-top: 12rpx; white-space: normal; color: var(--ink-2); }
-
-.write-fab {
-  position: fixed;
-  right: 36rpx;
-  bottom: calc(48rpx + env(safe-area-inset-bottom));
-  height: 88rpx;
-  padding: 0 34rpx;
-  border-radius: 44rpx;
-  background: var(--red);
-  color: #fff;
-  font-size: 28rpx;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 10rpx 24rpx rgba(158, 42, 36, 0.28);
-  z-index: 10;
-}

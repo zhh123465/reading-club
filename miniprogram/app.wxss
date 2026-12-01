@@ -271,3 +271,21 @@ view, text, scroll-view { box-sizing: border-box; }
   padding: 18rpx 32rpx calc(18rpx + env(safe-area-inset-bottom));
   z-index: 20;
 }
+
+/* ---------- 悬浮写笔记 ---------- */
+.write-fab {
+  position: fixed;
+  right: 36rpx;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  height: 88rpx;
+  padding: 0 34rpx;
+  border-radius: 44rpx;
+  background: var(--red);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 10rpx 24rpx rgba(163, 42, 37, 0.28);
+  z-index: 30;
+}

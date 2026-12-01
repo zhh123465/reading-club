@@ -1,0 +1,24 @@
+const automator = require('D:/mcp/wechat-devtools-mcp/node_modules/miniprogram-automator')
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const PAGES = [
+  ['index', '/pages/index/index'],
+  ['notes', '/pages/notes/notes'],
+  ['checkin', '/pages/checkin/checkin'],
+  ['me', '/pages/me/me'],
+  ['library', '/pages/library/library']
+]
+
+;(async () => {
+  const mp = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:9420' })
+  for (const [name, url] of PAGES) {
+    await mp.reLaunch(url)
+    await sleep(1600)
+    await mp.screenshot({ path: 'D:/develop/reading-club/design/shots/cloud/' + name + '.png' })
+    console.log('ok', name)
+  }
+  await mp.disconnect()
+  process.exit(0)
+})().catch((e) => {
+  console.log('ERR', e && e.message)
+  process.exit(1)
+})
