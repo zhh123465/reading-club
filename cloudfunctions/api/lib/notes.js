@@ -39,12 +39,15 @@ async function list(event, { db, _, openid }) {
   const res = await db
     .collection('notes')
     .where(where)
-    .orderBy('featured', 'desc')
-    .orderBy('createdAt', 'desc')
-    .limit(30)
+    .limit(50)
     .get()
 
-  const ids = res.data.map((n) => n._id)
+  const sorted = res.data.sort((a, b) => {
+    if (!!b.featured !== !!a.featured) return b.featured ? 1 : -1
+    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+  })
+
+  const ids = sorted.map((n) => n._id)
   let likedIds = []
   if (ids.length) {
     const likes = await db
@@ -54,8 +57,8 @@ async function list(event, { db, _, openid }) {
     likedIds = likes.data.map((l) => l.targetId)
   }
   return {
-    list: res.data.map((n) => Object.assign({}, n, { liked: likedIds.indexOf(n._id) >= 0 })),
-    total: res.data.length
+    list: sorted.map((n) => Object.assign({}, n, { liked: likedIds.indexOf(n._id) >= 0 })),
+    total: sorted.length
   }
 }
 
@@ -68,7 +71,6 @@ async function detail(event, { db, _, openid }) {
   const cmts = await db
     .collection('comments')
     .where({ noteId: event.id, status: 'published' })
-    .orderBy('createdAt', 'asc')
     .limit(50)
     .get()
 

@@ -28,10 +28,9 @@ async function detail(event, { db }) {
   const notes = await db
     .collection('notes')
     .where({ bookId: event.id, status: 'published', visibility: 'all' })
-    .orderBy('createdAt', 'desc')
-    .limit(3)
+    .limit(10)
     .get()
-  return { book, notes: notes.data }
+  return { book, notes: notes.data.slice(0, 3) }
 }
 
 async function chapter(event, { db }) {

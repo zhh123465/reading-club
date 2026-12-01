@@ -2,30 +2,16 @@ const { fail } = require('./util')
 const { __requireUser } = require('./user')
 
 async function current(event, { db }) {
-  const res = await db
-    .collection('campaigns')
-    .where({ status: 'active' })
-    .orderBy('startAt', 'desc')
-    .limit(1)
-    .get()
-  const c = res.data[0]
+  const res = await db.collection('campaigns').where({ status: 'active' }).limit(5).get()
+  const c = res.data.sort((a, b) => new Date(b.startAt || 0) - new Date(a.startAt || 0))[0]
   if (!c) return null
 
-  const topics = await db
-    .collection('campaignTopics')
-    .where({ campaignId: c._id })
-    .orderBy('week', 'desc')
-    .limit(1)
-    .get()
-  const events = await db
-    .collection('events')
-    .where({ campaignId: c._id })
-    .orderBy('startAt', 'asc')
-    .get()
+  const topics = await db.collection('campaignTopics').where({ campaignId: c._id }).limit(10).get()
+  const events = await db.collection('events').where({ campaignId: c._id }).limit(20).get()
 
   return Object.assign({}, c, {
-    topics: topics.data,
-    events: events.data
+    topics: topics.data.sort((a, b) => (b.week || 0) - (a.week || 0)).slice(0, 1),
+    events: events.data.sort((a, b) => new Date(a.startAt || 0) - new Date(b.startAt || 0))
   })
 }
 

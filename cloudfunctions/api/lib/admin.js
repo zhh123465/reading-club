@@ -5,20 +5,26 @@ const { award } = require('./points')
 async function stats(event, { db, _, openid }) {
   await __requireUser(openid, db, ['secretary', 'admin'])
 
-  const pending = await db.collection('notes').where({ status: 'pending' }).count()
-  const todayNotes = await db
+  const pendingRes = await db.collection('notes').where({ status: 'pending' }).limit(100).get()
+  const pending = pendingRes.data
+
+  const dayStart = new Date()
+  dayStart.setHours(0, 0, 0, 0)
+  const todayRes = await db
     .collection('notes')
-    .where({ status: 'published', createdAt: db.command.gte(new Date(new Date().setHours(0, 0, 0, 0))) })
-    .count()
+    .where({ createdAt: db.command.gte(dayStart) })
+    .limit(1000)
+    .get()
+  const todayNotes = todayRes.data.filter((n) => n.status === 'published')
 
   const weekStart = new Date(Date.now() - 6 * 86400000)
   const week = await db
     .collection('notes')
-    .where({ status: 'published', createdAt: _.gte(weekStart) })
+    .where({ createdAt: _.gte(weekStart) })
     .limit(1000)
     .get()
   const writers = {}
-  week.data.forEach((n) => (writers[n.openid] = 1))
+  week.data.filter((n) => n.status === 'published').forEach((n) => (writers[n.openid] = 1))
 
   const users = await db.collection('users').where({ status: 'active' }).limit(1000).get()
   const total = users.data.length || 1
@@ -38,16 +44,11 @@ async function stats(event, { db, _, openid }) {
   }))
   const rate = Math.round(branches.reduce((s, b) => s + b.rate, 0) / (branches.length || 1))
 
-  const queueRes = await db
-    .collection('notes')
-    .where({ status: 'pending' })
-    .orderBy('createdAt', 'asc')
-    .limit(20)
-    .get()
+  const queueRes = await db.collection('notes').where({ status: 'pending' }).limit(20).get()
 
   return {
-    pending: pending.total,
-    todayNotes: todayNotes.total,
+    pending: pending.length,
+    todayNotes: todayNotes.length,
     weekWriters: Object.keys(writers).length,
     branchRate: rate,
     branches,

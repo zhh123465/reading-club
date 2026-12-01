@@ -6,7 +6,7 @@
  *            上线前把环境 ID 填进来（形如 xinhuo-3g1a2b3c4d5e6f），
  *            并在微信开发者工具里右键 cloudfunctions 上传部署。
  */
-const CLOUD_ENV = ''
+const CLOUD_ENV = 'reading-club-d3gpx2etbd9aca525'
 
 module.exports = {
   CLOUD_ENV,

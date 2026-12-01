@@ -8,13 +8,11 @@ async function list(event, { db, _, openid }) {
   let list = []
 
   if (!start) {
-    const res = await db
-      .collection('users')
-      .where({ status: 'active' })
-      .orderBy('points', 'desc')
-      .limit(50)
-      .get()
-    list = res.data.map((u) => ({
+    const res = await db.collection('users').where({ status: 'active' }).limit(1000).get()
+    list = res.data
+      .sort((a, b) => (b.points || 0) - (a.points || 0))
+      .slice(0, 50)
+      .map((u) => ({
       name: u.name,
       branch: u.branch,
       roleText: __ROLE_TEXT[u.role] || '群众',

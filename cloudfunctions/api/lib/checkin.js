@@ -6,13 +6,11 @@ const DAILY_SECONDS_CAP = 4 * 3600
 const CHECKIN_SECONDS = 600
 
 async function streakOf(db, openid) {
-  const res = await db
-    .collection('checkins')
-    .where({ openid })
-    .orderBy('date', 'desc')
-    .limit(60)
-    .get()
-  const dates = res.data.map((d) => d.date)
+  const res = await db.collection('checkins').where({ openid }).limit(100).get()
+  const dates = res.data
+    .map((d) => d.date)
+    .sort()
+    .reverse()
   let n = 0
   for (let i = 1; i <= 60; i++) {
     const d = today(-i)
@@ -26,12 +24,11 @@ async function status(event, { db, openid }) {
   const user = await __requireUser(openid, db)
   const daily = await dailyDoc(db, openid)
   const from = today(-6)
-  const res = await db
-    .collection('dailyStats')
-    .where({ openid, date: db.command.gte(from) })
-    .get()
+  const res = await db.collection('dailyStats').where({ openid }).limit(200).get()
   const map = {}
-  res.data.forEach((d) => (map[d.date] = d))
+  res.data.forEach((d) => {
+    if (d.date >= from) map[d.date] = d
+  })
 
   const days = []
   for (let i = 6; i >= 0; i--) {
@@ -48,7 +45,7 @@ async function status(event, { db, openid }) {
   return {
     checked: !!daily.checkin,
     seconds: daily.seconds || 0,
-    streak: await streakOf(db, openid),
+    streak: (await streakOf(db, openid)) + (daily.checkin ? 1 : 0),
     canCheckin: !daily.checkin && ((daily.seconds || 0) >= CHECKIN_SECONDS || (daily.notes || 0) >= 1),
     days,
     points: user.points || 0

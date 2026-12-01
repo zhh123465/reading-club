@@ -114,9 +114,45 @@ const CHAPTERS = [
   }
 ]
 
+const COLLECTIONS = [
+  'users',
+  'books',
+  'chapters',
+  'notes',
+  'comments',
+  'likes',
+  'shelves',
+  'dailyStats',
+  'checkins',
+  'pointsLogs',
+  'campaigns',
+  'campaignTopics',
+  'campaignProgress',
+  'events',
+  'signups',
+  'reports',
+  'auditLogs',
+  'config'
+]
+
+async function ensureCollections() {
+  let created = 0
+  for (const name of COLLECTIONS) {
+    try {
+      await db.createCollection(name)
+      created++
+    } catch (e) {
+      // 已存在会报错，忽略
+    }
+  }
+  return created
+}
+
 exports.main = async (event) => {
   const key = process.env.SEED_KEY || 'xinhuo-seed'
   if (event.key !== key) return { code: 403, message: '口令不正确' }
+
+  const createdCollections = await ensureCollections()
 
   let books = 0
   for (const b of BOOKS) {
@@ -182,5 +218,5 @@ exports.main = async (event) => {
     campaign = true
   }
 
-  return { code: 0, data: { books, chapters, campaign } }
+  return { code: 0, data: { books, chapters, campaign, createdCollections } }
 }

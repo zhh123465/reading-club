@@ -46,7 +46,7 @@ async function bind(event, { openid, db }) {
     branch,
     role,
     roleText: ROLE_TEXT[role],
-    status: autoActive || role === 'member' ? 'active' : 'pending',
+    status: 'active',
     updatedAt: new Date()
   }
 
