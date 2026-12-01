@@ -43,8 +43,8 @@ tools/            开发者工具辅助脚本
 ## 设计
 
 - 方向：旧书页 + 一枚朱红印章；主色 `#9E2A24`，底色 `#FAF6EE`，正文对比度 ≥ 4.5:1。
-- 原型：`design/prototype.html`（双击打开，含 9 个页面 + 管理端）。
-- 截图：`design/shots/01-home.png` … `10-admin.png`。
+- 原型：`design/prototype.html`（双击打开，含 11 个页面 + 管理端）。
+- 截图：`design/shots/01-home.png` … `12-admin.png`。
 
 ## 规则要点
 

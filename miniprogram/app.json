@@ -23,14 +23,34 @@
   },
   "tabBar": {
     "color": "#6F675D",
-    "selectedColor": "#9E2A24",
+    "selectedColor": "#A32A25",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/index/index", "text": "首页" },
-      { "pagePath": "pages/library/library", "text": "书库" },
-      { "pagePath": "pages/notes/notes", "text": "笔记" },
-      { "pagePath": "pages/me/me", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-on.png"
+      },
+      {
+        "pagePath": "pages/library/library",
+        "text": "书库",
+        "iconPath": "images/tabbar/book.png",
+        "selectedIconPath": "images/tabbar/book-on.png"
+      },
+      {
+        "pagePath": "pages/notes/notes",
+        "text": "笔记",
+        "iconPath": "images/tabbar/pen.png",
+        "selectedIconPath": "images/tabbar/pen-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/tabbar/user.png",
+        "selectedIconPath": "images/tabbar/user-on.png"
+      }
     ]
   },
   "style": "v2",

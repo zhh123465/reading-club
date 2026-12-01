@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>「共读」UI 方案 v0.1</title>
+<title>「薪火书阁」UI 方案 v1.0</title>
 <style>
 :root{
   --ink:#1B1917; --ink-2:#5A544C; --ink-3:#6F675D;
@@ -110,6 +110,7 @@ body{
 
 /* 通用 */
 .ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.grow{flex:1;min-width:0}
 .tabbar{position:absolute;left:0;right:0;bottom:0;height:68px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);display:flex;padding-bottom:12px;z-index:15;backdrop-filter:blur(8px)}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--ink-3);text-decoration:none}
 .tabbar a.on{color:var(--red);font-weight:600}
@@ -135,6 +136,11 @@ body{
 .hi{padding:6px 16px 0}
 .hi h2{font-family:var(--font-serif);font-size:23px;margin:0 0 4px;font-weight:600}
 .hi p{margin:0;font-size:12px;color:var(--ink-3)}
+.quick{margin:14px 16px 0;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);padding:12px 0}
+.quick .qi{flex:1;text-align:center}
+.quick .qi b{display:block;font-family:var(--font-serif);font-size:19px;line-height:1.2}
+.quick .qi span{font-size:10px;color:var(--ink-3)}
+.quick .vline{width:1px;height:28px;background:var(--line)}
 .campaign{margin:16px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1);overflow:hidden}
 .campaign .top{display:flex;gap:14px;padding:16px 16px 12px}
 .campaign .cover{width:82px;height:112px}
@@ -323,7 +329,40 @@ body{
 .menu a .r{margin-left:auto;color:#B7A78E;display:flex;align-items:center}
 .menu a .v{font-size:12px;color:var(--ink-3);margin-right:2px}
 
-/* 10 管理端 */
+/* 09 打卡 */
+.ck-head{padding:6px 16px 14px}
+.ck-big{font-family:var(--font-serif);font-size:38px;line-height:1.1;font-weight:600}
+.ck-cal{margin:0 16px;padding:14px 8px;display:flex;justify-content:space-between}
+.ck-i{flex:1;text-align:center}
+.ck-l{font-size:10px;color:var(--ink-3);margin-bottom:6px}
+.ck-d{width:30px;height:30px;margin:0 auto;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent}
+.ck-d.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck-d.today{box-shadow:0 0 0 3px var(--red-soft);border-color:var(--red-line)}
+.rules{margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:2px 14px}
+.rule{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--ink-2)}
+.rule:last-child{border:0}
+.rule i{width:16px;height:16px;border-radius:50%;background:var(--paper-2);color:var(--ink-3);font-size:9px;font-style:normal;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.inline-h{margin:20px 16px 8px;font-size:15px;font-weight:600}
+
+/* 10 积分榜 */
+.ranges{display:flex;gap:8px;padding:10px 16px 6px}
+.range{font-size:12px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.range.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.dims{display:flex;gap:22px;padding:8px 16px 0;border-bottom:1px solid var(--line)}
+.dim{font-size:13px;color:var(--ink-3);padding-bottom:8px}
+.dim.on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--red)}
+.rk{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line)}
+.rk .n{width:22px;text-align:center;font-family:var(--font-serif);font-size:14px;color:var(--ink-3);flex:none}
+.rk .n.top{color:var(--red);font-weight:700}
+.rk .nm{font-size:13px;font-weight:600}
+.rk .meta{margin-top:1px}
+.rk .p{text-align:right;flex:none}
+.rk .p b{font-family:var(--font-serif);font-size:16px}
+.rk .p span{display:block;font-size:9px;color:var(--ink-3)}
+.rk.me{background:var(--red-soft)}
+.mybar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:11px 16px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:var(--ink-3);z-index:14}
+.mybar b{color:var(--red);font-size:12px}
+.mybar .r{margin-left:auto}
 .desk{width:1120px;height:720px;background:#F6F2EA;border-radius:14px;overflow:hidden;display:flex;box-shadow:0 0 0 1px #D9CDB9,0 24px 48px rgba(27,25,23,.16)}
 .desk .side{width:184px;background:#201D1A;color:#D9D2C6;padding:22px 0;display:flex;flex-direction:column}
 .desk .brand{display:flex;align-items:center;gap:9px;padding:0 18px 26px}
@@ -403,7 +442,7 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
   <header class="doc-head">
     <div>
       <div class="eyebrow">UI PROPOSAL · v0.1 · 待审核</div>
-      <h1>「共读」界面方案</h1>
+      <h1>「薪火书阁」界面方案</h1>
       <p>学院党员、积极分子、群众的共读与学习分享小程序。设计方向为「旧书页 + 一枚朱红印章」：底色用纸，重点用红，结构用中性色。红色面积控制在 10% 以内。</p>
     </div>
     <div class="doc-meta">
@@ -454,8 +493,8 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
       <h4>印章 STAMP</h4>
       <p class="hint">只做线框章，用于品牌、完成标记、点评卡角标。不做实心红块。</p>
       <div style="display:flex;gap:12px;align-items:center">
-        <div class="stamp">共读</div>
-        <div class="stamp" style="opacity:.45">共读</div>
+        <div class="stamp">薪火</div>
+        <div class="stamp" style="opacity:.45">薪火</div>
       </div>
     </div>
     <div class="comp">
@@ -482,6 +521,13 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
         <div class="statusbar"><span>9:41</span><span class="right">●●● ▮</span></div>
         <div class="body with-tab">
           <div class="hi"><h2>早上好，知远</h2><p>文学院本科生党支部 · 党员</p></div>
+          <div class="quick">
+            <div class="qi"><b>31 分钟</b><span>今日阅读</span></div>
+            <div class="vline"></div>
+            <div class="qi"><b>6 天</b><span>连续打卡</span></div>
+            <div class="vline"></div>
+            <div class="qi"><b>268</b><span>我的积分</span></div>
+          </div>
           <div class="campaign">
             <div class="top">
               <div class="cover c1"><span>共产党<br>宣言</span></div>
@@ -809,9 +855,86 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
       </div>
     </figure>
 
-    <!-- 09 我的 -->
+    <!-- 09 打卡 -->
     <figure class="frame">
-      <figcaption><span class="idx">09</span><h3>我的 / 学习档案</h3><p>这一页是交给组织的“交付物”，视觉比其他页更正式。</p></figcaption>
+      <figcaption><span class="idx">09</span><h3>阅读打卡</h3><p>签到需 10 分钟阅读或 1 篇笔记；时长只在阅读器计时。</p></figcaption>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="statusbar"><span>9:41</span><span class="right">●●● ▮</span></div>
+        <div class="body with-tab">
+          <div class="nav"><span class="txt" style="width:36px"></span><span class="ttl">阅读打卡</span><span class="ic-btn"><svg class="ic" width="19" height="19"><use href="#i-more"/></svg></span></div>
+          <div class="ck-head">
+            <div class="ck-big">31 分钟</div>
+            <div class="meta">今日阅读时长 · 连续 6 天</div>
+            <div class="row" style="gap:8px;margin-top:10px">
+              <span class="badge" style="background:#F7EEDC;color:#8A6524">积分 268</span>
+              <span class="badge idx">看排行榜 ›</span>
+            </div>
+          </div>
+          <div class="card ck-cal">
+            <div class="ck-i"><div class="ck-l">日</div><div class="ck-d on">✓</div></div>
+            <div class="ck-i"><div class="ck-l">一</div><div class="ck-d on">✓</div></div>
+            <div class="ck-i"><div class="ck-l">二</div><div class="ck-d on">✓</div></div>
+            <div class="ck-i"><div class="ck-l">三</div><div class="ck-d"></div></div>
+            <div class="ck-i"><div class="ck-l">四</div><div class="ck-d on">✓</div></div>
+            <div class="ck-i"><div class="ck-l">五</div><div class="ck-d on">✓</div></div>
+            <div class="ck-i"><div class="ck-l">六</div><div class="ck-d today"></div></div>
+          </div>
+          <div style="padding:14px 16px 0">
+            <button class="btn primary" style="width:100%">签到 +2 积分</button>
+            <div class="tipbar" style="margin:10px 0 0">签到不是目的。今天读了几页、写了几句话，比一个对勾更重要。</div>
+          </div>
+          <div class="inline-h">怎么算有效阅读</div>
+          <div class="rules">
+            <div class="rule"><i>1</i><span>只在阅读器页面停留时计时，退出即停。</span></div>
+            <div class="rule"><i>2</i><span>每 30 秒上报一次，3 分钟无滚动或点击自动暂停。</span></div>
+            <div class="rule"><i>3</i><span>单日最多计 4 小时，超出不再计分。</span></div>
+            <div class="rule"><i>4</i><span>每 10 分钟 1 积分，每日最多 12 分。</span></div>
+          </div>
+        </div>
+        <nav class="tabbar">
+          <a class="on" href="#"><svg class="ic" width="22" height="22"><use href="#i-home"/></svg>首页</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-book"/></svg>书库</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-pen"/></svg>笔记</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-user"/></svg>我的</a>
+        </nav>
+        <div class="home-bar"></div>
+      </div>
+    </figure>
+
+    <!-- 10 积分榜 -->
+    <figure class="frame">
+      <figcaption><span class="idx">10</span><h3>积分榜</h3><p>周/月/总，个人与支部；只显示前 30 与"我的排名"。</p></figcaption>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="statusbar"><span>9:41</span><span class="right">●●● ▮</span></div>
+        <div class="body with-tab">
+          <div class="nav"><span class="txt" style="width:36px"></span><span class="ttl">积分榜</span><span class="ic-btn"><svg class="ic" width="19" height="19"><use href="#i-share"/></svg></span></div>
+          <div class="ranges"><span class="range on">本周</span><span class="range">本月</span><span class="range">总榜</span></div>
+          <div class="dims"><span class="dim on">个人榜</span><span class="dim">支部榜</span></div>
+          <div class="rk"><span class="n top">1</span><span class="avatar sm">李</span><div class="grow"><div class="nm">李思远 <span class="tiny">党员</span></div><div class="meta">哲学院本科生党支部</div></div><div class="p"><b>173</b><span>积分</span></div></div>
+          <div class="rk"><span class="n top">2</span><span class="avatar sm" style="background:linear-gradient(145deg,#8FA3B8,#4E6274)">王</span><div class="grow"><div class="nm">王砚 <span class="tiny">党员</span></div><div class="meta">文学院本科生党支部</div></div><div class="p"><b>162</b><span>积分</span></div></div>
+          <div class="rk"><span class="n top">3</span><span class="avatar sm" style="background:linear-gradient(145deg,#C9B79B,#8A7457)">陈</span><div class="grow"><div class="nm">陈雨桐 <span class="tiny">积极分子</span></div><div class="meta">历史学院本科生党支部</div></div><div class="p"><b>147</b><span>积分</span></div></div>
+          <div class="rk"><span class="n">4</span><span class="avatar sm" style="background:linear-gradient(145deg,#9AAE9B,#5C6E5D)">张</span><div class="grow"><div class="nm">张明远 <span class="tiny">支部书记</span></div><div class="meta">文学院本科生党支部</div></div><div class="p"><b>134</b><span>积分</span></div></div>
+          <div class="rk"><span class="n">5</span><span class="avatar sm" style="background:linear-gradient(145deg,#B3A0B8,#6E5A74)">何</span><div class="grow"><div class="nm">何雨 <span class="tiny">积极分子</span></div><div class="meta">马克思主义学院研究生支部</div></div><div class="p"><b>125</b><span>积分</span></div></div>
+          <div class="rk"><span class="n">6</span><span class="avatar sm" style="background:linear-gradient(145deg,#B7A88F,#7A6A55)">周</span><div class="grow"><div class="nm">周明远 <span class="tiny">群众</span></div><div class="meta">文学院</div></div><div class="p"><b>116</b><span>积分</span></div></div>
+          <div class="rk me"><span class="n">7</span><span class="avatar sm">林</span><div class="grow"><div class="nm">林知远 <span class="tiny">党员</span></div><div class="meta">文学院本科生党支部</div></div><div class="p"><b>112</b><span>积分</span></div></div>
+          <div class="rk"><span class="n">8</span><span class="avatar sm" style="background:linear-gradient(145deg,#9AAE9B,#5C6E5D)">孙</span><div class="grow"><div class="nm">孙可 <span class="tiny">党员</span></div><div class="meta">历史学院本科生党支部</div></div><div class="p"><b>101</b><span>积分</span></div></div>
+          <div class="mybar"><span>我的排名</span><b>第 7 名</b><span class="r">112 积分</span></div>
+        </div>
+        <nav class="tabbar">
+          <a class="on" href="#"><svg class="ic" width="22" height="22"><use href="#i-home"/></svg>首页</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-book"/></svg>书库</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-pen"/></svg>笔记</a>
+          <a href="#"><svg class="ic" width="22" height="22"><use href="#i-user"/></svg>我的</a>
+        </nav>
+        <div class="home-bar"></div>
+      </div>
+    </figure>
+
+    <!-- 11 我的 -->
+    <figure class="frame">
+      <figcaption><span class="idx">11</span><h3>我的 / 学习档案</h3><p>这一页是交给组织的“交付物”，视觉比其他页更正式。</p></figcaption>
       <div class="phone">
         <div class="notch"></div>
         <div class="statusbar"><span>9:41</span><span class="right">●●● ▮</span></div>
@@ -823,7 +946,7 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
             <span class="meta" style="color:#A32A25">编辑</span>
           </div>
           <div class="archive">
-            <div class="stamp">共读</div>
+            <div class="stamp">薪火</div>
             <h4>2026 秋季学期学习档案</h4>
             <div class="sub">2026.09 — 2027.01 · 共 16 周</div>
             <div class="stats">
@@ -859,12 +982,12 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
       </div>
     </figure>
 
-    <!-- 10 管理端 -->
+    <!-- 12 管理端 -->
     <figure class="frame" style="width:1120px">
-      <figcaption><span class="idx">10</span><h3>管理端 · 笔记审核</h3><p>一期做在小程序内；批量操作与导出走云开发控制台。</p></figcaption>
+      <figcaption><span class="idx">12</span><h3>管理端 · 笔记审核</h3><p>一期做在小程序内；批量操作与导出走云开发控制台。</p></figcaption>
       <div class="desk">
         <aside class="side">
-          <div class="brand"><div class="stamp">共读</div><b>共读 · 管理</b></div>
+          <div class="brand"><div class="stamp">薪火</div><b>薪火书阁 · 管理</b></div>
           <a href="#">概览</a>
           <a href="#">书目管理</a>
           <a class="on" href="#">笔记审核<span class="badge-n">3</span></a>
@@ -937,7 +1060,7 @@ footer.doc-foot{margin-top:80px;padding-top:24px;border-top:1px solid #D9CDB9;di
   </div>
 
   <footer class="doc-foot">
-    <span>「共读」· UI 方案 v0.1 · 待评审</span>
+    <span>「薪火书阁」· UI 方案 v1.0</span>
     <span>令牌与页面均可在小程序中 1:1 还原</span>
   </footer>
 </div>

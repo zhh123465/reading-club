@@ -5,7 +5,7 @@ page {
   --paper: #FAF6EE;
   --paper-2: #F3EBDD;
   --card: #FFFFFF;
-  --red: #9E2A24;
+  --red: #A32A25;
   --red-soft: #F6E7E3;
   --red-line: #E3C6C0;
   --brass: #B08A4A;

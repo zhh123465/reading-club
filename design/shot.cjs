@@ -24,7 +24,7 @@ if (!exe) { console.error('no browser found'); process.exit(1); }
 
   await page.screenshot({ path: path.join(outDir, '_full.png'), fullPage: true });
 
-  const names = ['01-home','02-library','03-book','04-reader','05-write','06-notes','07-note-detail','08-campaign','09-me','10-admin'];
+  const names = ['01-home','02-library','03-book','04-reader','05-write','06-notes','07-note-detail','08-campaign','09-checkin','10-rank','11-me','12-admin'];
   const frames = await page.$$('.phone, .desk');
   for (let i = 0; i < frames.length && i < names.length; i++) {
     await frames[i].screenshot({ path: path.join(outDir, names[i] + '.png') });
