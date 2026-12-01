@@ -20,7 +20,7 @@
 
     <view wx:if="{{note.review}}" class="review-card">
       <view class="row gap8">
-        <view class="stamp">点评</view>
+        <view class="review-tag">点评</view>
         <view class="grow">
           <view class="rc-name">{{note.review.by}}</view>
           <view class="tiny">{{note.review.role}} · {{reviewTime}}</view>
@@ -34,7 +34,7 @@
         <text class="{{note.liked ? 'red' : ''}}">{{note.liked ? '已赞' : '赞'}}</text>
         <text>{{note.likeCount}}</text>
       </view>
-      <view class="act"><text>评</text><text>{{note.commentCount + comments.length}}</text></view>
+      <view class="act"><text>评</text><text>{{comments.length}}</text></view>
       <view class="act" bindtap="report"><text>举报</text></view>
     </view>
 

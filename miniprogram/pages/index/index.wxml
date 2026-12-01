@@ -26,7 +26,7 @@
   <!-- 本期共读 -->
   <view wx:if="{{campaign}}" class="campaign card" bindtap="goCampaign">
     <view class="camp-top">
-      <book-cover book="{{campaign}}" size="cover-sm" />
+      <book-cover book="{{campaign.coverBook}}" size="cover-sm" />
       <view class="grow">
         <view class="tagline">第 3 期 · 共读中</view>
         <view class="camp-title">《{{campaign.bookTitle}}》</view>

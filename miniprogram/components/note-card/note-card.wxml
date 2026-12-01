@@ -13,7 +13,7 @@
   <view class="nc-text clamp3">{{note.thought}}</view>
 
   <view wx:if="{{note.review}}" class="nc-review">
-    <view class="stamp stamp-sm">点评</view>
+    <view class="review-tag">点评</view>
     <view class="grow">
       <view class="nc-rname">{{note.review.by}} · {{note.review.role}}</view>
       <view class="nc-rtxt clamp2">{{note.review.text}}</view>

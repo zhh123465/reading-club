@@ -70,7 +70,7 @@ view, text, scroll-view { box-sizing: border-box; }
   flex: none;
   display: flex;
   align-items: flex-end;
-  padding: 14rpx 12rpx 14rpx 18rpx;
+  padding: 14rpx 8rpx 14rpx 16rpx;
   box-shadow: 0 4rpx 12rpx rgba(27, 25, 23, 0.18);
 }
 .cover::before {
@@ -91,8 +91,9 @@ view, text, scroll-view { box-sizing: border-box; }
   z-index: 2;
   color: #fff;
   font-family: "Songti SC", "STSong", "SimSun", serif;
-  font-size: 20rpx;
-  line-height: 1.3;
+  font-size: 18rpx;
+  line-height: 1.35;
+  letter-spacing: 0.5rpx;
   text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.35);
 }
 .cover image { width: 100%; height: 100%; position: absolute; left: 0; top: 0; }
@@ -103,7 +104,7 @@ view, text, scroll-view { box-sizing: border-box; }
 .c5 { background: #4B3A4E; }
 .cover-lg { width: 208rpx; height: 288rpx; padding: 20rpx 18rpx 20rpx 26rpx; }
 .cover-lg .ct { font-size: 30rpx; }
-.cover-sm { width: 96rpx; height: 132rpx; }
+.cover-sm { width: 92rpx; height: 128rpx; }
 .cover-xs { width: 64rpx; height: 88rpx; padding: 8rpx 8rpx 8rpx 12rpx; }
 .cover-xs .ct { font-size: 16rpx; }
 

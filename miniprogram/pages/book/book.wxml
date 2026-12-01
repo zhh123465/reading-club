@@ -8,8 +8,8 @@
       <book-cover book="{{book}}" size="cover-lg" />
       <view class="grow">
         <view class="h2">{{book.title}}</view>
-        <view class="small mt8">{{book.author}}</view>
-        <view class="small">{{book.publisher}} · {{book.year}}</view>
+        <view class="small mt8">{{book.author || ''}}</view>
+        <view class="small">{{book.publisher || ''}} {{book.year || ''}}</view>
         <view wx:if="{{book.isbn}}" class="tiny mt8">ISBN {{book.isbn}}</view>
         <view class="mt12">
           <text class="badge {{book.sourceType === 'full' ? 'badge-full' : book.sourceType === 'library' ? 'badge-lib' : 'badge-idx'}}">{{sourceText}}</text>
@@ -26,7 +26,7 @@
       <view class="body">{{book.intro}}</view>
     </view>
 
-    <view wx:if="{{book.chapters.length}}" class="wrap">
+    <view wx:if="{{book.chapters && book.chapters.length}}" class="wrap">
       <view class="sec-head">
         <text class="t">目录</text>
         <text class="m">{{book.chapters.length}} 章</text>

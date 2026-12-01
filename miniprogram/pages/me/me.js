@@ -5,7 +5,7 @@ const { fmtDuration } = require('../../utils/format')
 Page({
   data: {
     loading: true,
-    user: {},
+    user: { name: '', branch: '', roleText: '' },
     stats: {},
     durationText: '0 分钟',
     shelf: [],

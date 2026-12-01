@@ -9,7 +9,7 @@
   </view>
 
   <view class="archive card">
-    <view class="stamp stamp-light abs">共读</view>
+    <view class="stamp stamp-light abs">薪火</view>
     <view class="h3">2026 秋季学期学习档案</view>
     <view class="tiny mt8">2026.09 — 2027.01 · 共 16 周</view>
     <view class="stats">

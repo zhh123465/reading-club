@@ -7,7 +7,7 @@ Page({
     loading: true,
     user: {},
     greeting: '你好',
-    checkin: null,
+    checkin: { durationText: '0 分钟', streak: 0, points: 0, checked: false, seconds: 0 },
     campaign: null,
     notes: [],
     recommend: [],
@@ -38,7 +38,9 @@ Page({
         this.setData({
           loading: false,
           user: home.user,
-          campaign: home.campaign,
+          campaign: Object.assign({}, home.campaign, {
+            coverBook: { title: home.campaign.bookTitle, color: 'c1' }
+          }),
           notes: home.notes,
           recommend: home.recommend,
           quote: home.quote,

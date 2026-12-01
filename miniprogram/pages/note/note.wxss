@@ -29,6 +29,16 @@
   background: var(--red-soft);
   border-radius: 18rpx;
 }
+.review-tag {
+  flex: none;
+  padding: 2rpx 10rpx;
+  border: 1rpx solid var(--red-line);
+  border-radius: 6rpx;
+  background: #fff;
+  color: var(--red);
+  font-size: 20rpx;
+  line-height: 1.5;
+}
 .rc-name { font-size: 24rpx; color: #8A4A44; }
 .rc-text { margin-top: 14rpx; font-size: 28rpx; line-height: 1.75; color: #5C2420; }
 

@@ -35,6 +35,7 @@ const books = [
     sourceNote: '来源：公开发行的单行本，由学院党委审核后节选收录。仅限院内学习使用。',
     intro: '贯穿全书的基本思想，是每一历史时代的经济生产以及必然由此产生的社会结构，是该时代政治的和精神的历史的基础。全书共四章，约 2.3 万字。',
     color: 'c1',
+    noteCount: 128,
     chapters: [
       { idx: 1, title: '资产者和无产者', minutes: 12, paras: [
         '至今一切社会的历史都是阶级斗争的历史。',
@@ -68,6 +69,7 @@ const books = [
     sourceNote: '仅提供书目信息。纸质馆藏可在学校图书馆借阅。',
     intro: '从基层上看去，中国社会是乡土性的。作者用「差序格局」「礼治秩序」等概念，解释了中国基层社会的结构与人际关系。',
     color: 'c2',
+    noteCount: 64,
     chapters: [
       { idx: 1, title: '乡土本色', minutes: 10, paras: ['从基层上看去，中国社会是乡土性的。'] },
       { idx: 2, title: '文字下乡', minutes: 9, paras: ['乡土社会的一个特点就是这种社会的人是在熟人里长大的。'] }
@@ -80,6 +82,7 @@ const books = [
     publisher: '人民文学出版社',
     year: 2016,
     isbn: '978-7-02-011306-3',
+    noteCount: 41,
     category: '党史',
     sourceType: 'index',
     sourceNote: '仅提供书目信息，不上架全文。',
@@ -99,6 +102,7 @@ const books = [
     sourceNote: '作者 1935 年牺牲，作品已进入公有领域。来源：公开出版版本，学院整理校对。',
     intro: '写于狱中的散文。作者把中国比作母亲，写下对她的爱与期待。',
     color: 'c4',
+    noteCount: 23,
     chapters: [
       { idx: 1, title: '可爱的中国', minutes: 11, paras: [
         '朋友！中国是生育我们的母亲。',
@@ -114,6 +118,7 @@ const books = [
     publisher: '外文出版社',
     year: 2022,
     isbn: '978-7-119-13090-8',
+    noteCount: 36,
     category: '理论',
     sourceType: 'index',
     sourceNote: '仅提供书目信息与官方链接，不提供全文。',
@@ -128,6 +133,7 @@ const books = [
     publisher: '中华书局',
     year: 2014,
     isbn: '978-7-101-10152-1',
+    noteCount: 18,
     category: '历史',
     sourceType: 'library',
     sourceNote: '仅提供书目信息。纸质馆藏可在学校图书馆借阅。',
