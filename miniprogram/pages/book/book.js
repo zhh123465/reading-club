@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { shareToQQ } = require('../../utils/share')
 
 const SHELF_TEXT = { want: '想读', reading: '在读', done: '读完' }
 
@@ -83,11 +84,7 @@ Page({
   },
 
   copyForQQ() {
-    const b = this.data.book || {}
-    wx.setClipboardData({
-      data: '【丹书札记】推荐《' + b.title + '》 · ' + (b.author || ''),
-      success: () => wx.showToast({ title: '已复制，可粘贴到 QQ', icon: 'none' })
-    })
+    shareToQQ('pages/book/book', 'id=' + this.id)
   },
 
   onShareAppMessage() {

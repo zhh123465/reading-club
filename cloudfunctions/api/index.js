@@ -16,7 +16,8 @@ const routes = Object.assign(
   require('./lib/rank'),
   require('./lib/admin'),
   require('./lib/home'),
-  require('./lib/me')
+  require('./lib/me'),
+  require('./lib/share')
 )
 
 // 去掉以 __ 开头的内部工具，只保留 action

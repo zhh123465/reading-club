@@ -100,5 +100,21 @@ Page({
       content: '仅收集姓名、学号、支部用于身份核验和内容归属；不收集手机号、位置与通讯录。学习数据仅用于本人档案与院内统计。',
       showCancel: false
     })
+  },
+
+  logout() {
+    wx.showModal({
+      title: '退出登录',
+      content: '退出后仍可浏览书库和笔记，阅读与写笔记需要重新登录。',
+      confirmText: '退出',
+      success: (r) => {
+        if (!r.confirm) return
+        getApp().globalData.user = null
+        wx.reLaunch({
+          url: '/pages/index/index',
+          success: () => wx.showToast({ title: '已退出', icon: 'none' })
+        })
+      }
+    })
   }
 })

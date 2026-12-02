@@ -1,6 +1,7 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
 const { requireLogin } = require('../../utils/auth')
+const { shareToQQ } = require('../../utils/share')
 const { relTime } = require('../../utils/format')
 
 Page({
@@ -105,12 +106,7 @@ Page({
   },
 
   copyForQQ() {
-    const n = this.data.note || {}
-    const text = '【丹书札记】' + (n.name || '') + ' 的读书笔记：' + (n.quote || n.thought || '')
-    wx.setClipboardData({
-      data: text,
-      success: () => wx.showToast({ title: '已复制，可粘贴到 QQ', icon: 'none' })
-    })
+    shareToQQ('pages/note/note', 'id=' + this.id)
   },
 
   onShareAppMessage() {

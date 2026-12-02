@@ -1,7 +1,9 @@
 {
   "permissions": {
     "openapi": [
-      "security.msgSecCheck"
+      "security.msgSecCheck",
+      "urlscheme.generate",
+      "wxacode.getUnlimited"
     ]
   },
   "timeout": 30

@@ -65,6 +65,10 @@
       <text class="menu-k">关于丹书札记</text>
       <text class="tiny">v0.1.0 ›</text>
     </view>
+    <view class="menu-i" bindtap="logout">
+      <text class="menu-k" style="color: var(--red)">退出登录</text>
+      <text class="tiny">›</text>
+    </view>
   </view>
 
   <view style="height: 60rpx"></view>
