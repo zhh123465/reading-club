@@ -7,7 +7,6 @@ const OUT = 'D:/develop/reading-club/design/shots/cloud'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 ;(async () => {
-  fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
 
   const mp = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:9420' })

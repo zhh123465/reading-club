@@ -13,8 +13,11 @@ if (!exe) { console.error('no browser found'); process.exit(1); }
 
 (async () => {
   const outDir = path.join(__dirname, 'shots');
-  fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
+  // 只清理顶层的原型截图，保留 app/、cloud/ 等子目录
+  fs.readdirSync(outDir)
+    .filter((f) => f.toLowerCase().endsWith('.png'))
+    .forEach((f) => fs.unlinkSync(path.join(outDir, f)));
 
   const browser = await chromium.launch({ executablePath: exe, headless: true });
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 2 });

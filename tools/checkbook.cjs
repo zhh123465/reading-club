@@ -1,5 +1,8 @@
 const automator = require('D:/mcp/wechat-devtools-mcp/node_modules/miniprogram-automator')
+const fs = require('fs')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const OUT = 'D:/develop/reading-club/design/shots/cloud'
+fs.mkdirSync(OUT, { recursive: true })
 
 async function call(mp, action, data) {
   await mp.evaluate(
@@ -26,21 +29,28 @@ async function call(mp, action, data) {
 ;(async () => {
   const mp = await automator.connect({ wsEndpoint: 'ws://127.0.0.1:9420' })
   const detail = await call(mp, 'book.detail', { id: 'b1' })
-  const parsed = JSON.parse(detail)
-  console.log('CHAPTERS', parsed.data && parsed.data.book && parsed.data.book.chapters.length)
-  console.log('SOURCE', parsed.data && parsed.data.book && parsed.data.book.sourceType)
+  try {
+    const parsed = JSON.parse(detail)
+    console.log('CHAPTERS', parsed.data && parsed.data.book && parsed.data.book.chapters.length)
+    console.log('SOURCE', parsed.data && parsed.data.book && parsed.data.book.sourceType)
+  } catch (e) {
+    console.log('RAW', detail.slice(0, 300))
+  }
 
-  await mp.reLaunch('/pages/book/book?id=b1')
-  await sleep(2000)
-  await mp.screenshot({ path: 'D:/develop/reading-club/design/shots/cloud/book.png' })
-
-  await mp.reLaunch('/pages/reader/reader?id=b1&idx=1')
-  await sleep(2000)
-  await mp.screenshot({ path: 'D:/develop/reading-club/design/shots/cloud/reader.png' })
-
-  await mp.reLaunch('/pages/index/index')
-  await sleep(2000)
-  await mp.screenshot({ path: 'D:/develop/reading-club/design/shots/cloud/index.png' })
+  for (const [name, url] of [
+    ['book', '/pages/book/book?id=b1'],
+    ['reader', '/pages/reader/reader?id=b1&idx=1'],
+    ['index', '/pages/index/index']
+  ]) {
+    try {
+      await mp.reLaunch(url)
+      await sleep(2500)
+      await mp.screenshot({ path: OUT + '/' + name + '.png' })
+      console.log('shot', name)
+    } catch (e) {
+      console.log('fail', name, e && e.message)
+    }
+  }
 
   await mp.disconnect()
   console.log('DONE')
