@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 const { fmtDuration } = require('../../utils/format')
 
 Page({
@@ -66,7 +67,9 @@ Page({
   },
 
   goCheckin() {
-    wx.navigateTo({ url: '/pages/checkin/checkin' })
+    requireLogin()
+      .then(() => wx.navigateTo({ url: '/pages/checkin/checkin' }))
+      .catch(() => {})
   },
 
   goRank() {
@@ -82,20 +85,26 @@ Page({
   },
 
   goWrite() {
-    wx.navigateTo({ url: '/pages/note-edit/note-edit' })
+    requireLogin()
+      .then(() => wx.navigateTo({ url: '/pages/note-edit/note-edit' }))
+      .catch(() => {})
   },
 
   onLike(e) {
     const id = e.detail.id
-    api.call('note.like', { id }).then((r) => {
-      const notes = this.data.notes.map((n) => {
-        if (n._id !== id) return n
-        return Object.assign({}, n, {
-          liked: r.liked,
-          likeCount: n.likeCount + (r.liked ? 1 : -1)
+    requireLogin()
+      .then(() => api.call('note.like', { id }))
+      .then((r) => {
+        if (!r) return
+        const notes = this.data.notes.map((n) => {
+          if (n._id !== id) return n
+          return Object.assign({}, n, {
+            liked: r.liked,
+            likeCount: n.likeCount + (r.liked ? 1 : -1)
+          })
         })
+        this.setData({ notes })
       })
-      this.setData({ notes })
-    })
+      .catch(() => {})
   }
 })

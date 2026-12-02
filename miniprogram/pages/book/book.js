@@ -82,6 +82,30 @@ Page({
     })
   },
 
+  copyForQQ() {
+    const b = this.data.book || {}
+    wx.setClipboardData({
+      data: '【丹书札记】推荐《' + b.title + '》 · ' + (b.author || ''),
+      success: () => wx.showToast({ title: '已复制，可粘贴到 QQ', icon: 'none' })
+    })
+  },
+
+  onShareAppMessage() {
+    const b = this.data.book || {}
+    return {
+      title: '《' + (b.title || '') + '》 · ' + (b.author || '丹书札记'),
+      path: '/pages/book/book?id=' + this.id
+    }
+  },
+
+  onShareTimeline() {
+    const b = this.data.book || {}
+    return {
+      title: '《' + (b.title || '') + '》 · ' + (b.author || ''),
+      query: 'id=' + this.id
+    }
+  },
+
   onLike(e) {
     const id = e.detail.id
     api.call('note.like', { id }).then((r) => {

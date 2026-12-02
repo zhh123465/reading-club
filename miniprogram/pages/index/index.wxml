@@ -2,7 +2,7 @@
 
   <view class="hi row">
     <view class="grow">
-      <view class="h1">{{greeting}}，{{user.name}}</view>
+      <view class="h1">{{greeting}}，{{user.name || '同学'}}</view>
       <view class="small">{{user.branch}} · {{user.roleText}}</view>
     </view>
     <view class="write-pill" bindtap="goWrite">写笔记</view>

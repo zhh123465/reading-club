@@ -10,7 +10,8 @@ const PAGES = [
   ['me', '/pages/me/me'],
   ['library', '/pages/library/library'],
   ['campaign', '/pages/campaign/campaign'],
-  ['rank', '/pages/rank/rank']
+  ['rank', '/pages/rank/rank'],
+  ['note', '/pages/note/note?id=c2305f696b0ee94e006edd3c776eb5f3']
 ]
 
 ;(async () => {

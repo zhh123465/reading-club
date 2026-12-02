@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 const { fmtDuration } = require('../../utils/format')
 
 Page({
@@ -16,7 +17,9 @@ Page({
   },
 
   onLoad() {
-    ensureUser().then(() => this.load())
+    requireLogin()
+      .then(() => this.load())
+      .catch(() => setTimeout(() => wx.navigateBack({ delta: 1 }), 300))
   },
 
   onShow() {
@@ -82,5 +85,5 @@ Page({
 
   goRank() {
     wx.navigateTo({ url: '/pages/rank/rank' })
-  }
+  },
 })

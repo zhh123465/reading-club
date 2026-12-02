@@ -23,9 +23,10 @@
 }
 .toc-n { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 24rpx; color: var(--ink-3); width: 40rpx; }
 
-.bar { display: flex; gap: 16rpx; align-items: center; }
+.bar { display: flex; gap: 12rpx; align-items: center; }
+.bar .btn { font-size: 26rpx; padding: 0 8rpx; white-space: nowrap; }
 .shelf {
-  width: 96rpx;
+  width: 84rpx;
   height: 84rpx;
   border: 1rpx solid var(--line);
   border-radius: 20rpx;
@@ -34,4 +35,21 @@
   justify-content: center;
   flex: none;
 }
-.shelf-ico { font-size: 24rpx; color: var(--ink-2); }
+.shelf-ico { font-size: 22rpx; color: var(--ink-2); }
+.share-icon {
+  width: 84rpx;
+  height: 84rpx;
+  padding: 0;
+  margin: 0;
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
+}
+.share-icon::after { border: none; }

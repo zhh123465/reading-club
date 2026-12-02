@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 
 Page({
   data: {
@@ -16,14 +17,18 @@ Page({
   },
 
   onLoad(options) {
-    ensureUser().then(() => {
-      this.setData({
-        bookId: options.bookId || '',
-        bookTitle: options.bookTitle ? decodeURIComponent(options.bookTitle) : '',
-        chapterTitle: options.chapterTitle ? decodeURIComponent(options.chapterTitle) : '',
-        quote: options.quote ? decodeURIComponent(options.quote).slice(0, 200) : ''
+    requireLogin()
+      .then(() => {
+        this.setData({
+          bookId: options.bookId || '',
+          bookTitle: options.bookTitle ? decodeURIComponent(options.bookTitle) : '',
+          chapterTitle: options.chapterTitle ? decodeURIComponent(options.chapterTitle) : '',
+          quote: options.quote ? decodeURIComponent(options.quote).slice(0, 200) : ''
+        })
       })
-    })
+      .catch(() => {
+        setTimeout(() => wx.navigateBack({ delta: 1 }), 300)
+      })
   },
 
   onQuote(e) {

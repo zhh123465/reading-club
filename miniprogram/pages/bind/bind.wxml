@@ -3,6 +3,14 @@
     <view class="h1">欢迎来到丹书札记</view>
     <view class="body mt8">首次使用需要核对身份。信息只用于内容归属和学习档案，不会对外展示学号。</view>
 
+    <view class="avatar-row mt16">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-ph">头像</view>
+      </button>
+      <view class="tiny">点击获取微信头像（可跳过）</view>
+    </view>
+
     <view class="field mt16">
       <view class="label">姓名</view>
       <input class="input" value="{{name}}" placeholder="真实姓名" bindinput="onName" />

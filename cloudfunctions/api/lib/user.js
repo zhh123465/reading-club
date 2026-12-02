@@ -46,6 +46,7 @@ async function bind(event, { openid, db }) {
     branch,
     role,
     roleText: ROLE_TEXT[role],
+    avatarUrl: String(event.avatarUrl || '').slice(0, 300),
     status: 'active',
     updatedAt: new Date()
   }

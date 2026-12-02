@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 const { fmtDuration } = require('../../utils/format')
 
 const IDLE_LIMIT = 3 * 60 * 1000
@@ -20,7 +21,11 @@ Page({
     this.bookId = options.id || 'b1'
     this.idx = Number(options.idx || 1)
     this.setData({ idx: this.idx })
-    ensureUser().then(() => this.load())
+    requireLogin()
+      .then(() => this.load())
+      .catch(() => {
+        setTimeout(() => wx.navigateBack({ delta: 1 }), 300)
+      })
   },
 
   onShow() {

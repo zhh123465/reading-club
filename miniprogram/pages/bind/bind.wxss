@@ -1,2 +1,16 @@
 .picker { display: flex; align-items: center; justify-content: space-between; }
+.avatar-row { display: flex; align-items: center; gap: 20rpx; }
+.avatar-btn {
+  width: 120rpx;
+  height: 120rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper-2);
+  border: 1rpx solid var(--line);
+}
+.avatar-btn::after { border: none; }
+.avatar-img { width: 100%; height: 100%; }
+.avatar-ph { font-size: 24rpx; color: var(--ink-3); line-height: 120rpx; text-align: center; }
 .tip { margin-top: 24rpx; font-size: 22rpx; color: var(--ink-3); line-height: 1.7; }

@@ -35,6 +35,8 @@
         <text>{{note.likeCount}}</text>
       </view>
       <view class="act"><text>评</text><text>{{comments.length}}</text></view>
+      <button class="share-btn" open-type="share">分享</button>
+      <view class="act" bindtap="copyForQQ"><text>QQ</text></view>
       <view class="act" bindtap="report"><text>举报</text></view>
     </view>
 

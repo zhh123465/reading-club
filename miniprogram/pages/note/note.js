@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 const { relTime } = require('../../utils/format')
 
 Page({
@@ -15,7 +16,9 @@ Page({
 
   onLoad(options) {
     this.id = options.id
-    ensureUser().then(() => this.load())
+    ensureUser()
+      .then(() => this.load())
+      .catch(() => this.load())
   },
 
   load() {
@@ -32,6 +35,7 @@ Page({
           timeText: relTime(n.createdAt),
           reviewTime: n.review ? relTime(n.review.at) : ''
         })
+        wx.setNavigationBarTitle({ title: '笔记详情' })
       })
       .catch((e) => {
         this.setData({ loading: false })
@@ -41,14 +45,17 @@ Page({
 
   onLike() {
     const n = this.data.note
-    api.call('note.like', { id: n._id }).then((r) => {
-      this.setData({
-        note: Object.assign({}, n, {
-          liked: r.liked,
-          likeCount: n.likeCount + (r.liked ? 1 : -1)
+    requireLogin()
+      .then(() => api.call('note.like', { id: n._id }))
+      .then((r) => {
+        this.setData({
+          note: Object.assign({}, n, {
+            liked: r.liked,
+            likeCount: n.likeCount + (r.liked ? 1 : -1)
+          })
         })
       })
-    })
+      .catch(() => {})
   },
 
   onInput(e) {
@@ -59,9 +66,12 @@ Page({
     const text = this.data.input.trim()
     if (!text) return
     if (this.data.submitting) return
-    this.setData({ submitting: true })
-    api
-      .call('note.comment', { id: this.id, content: text })
+
+    requireLogin()
+      .then(() => {
+        this.setData({ submitting: true })
+        return api.call('note.comment', { id: this.id, content: text })
+      })
       .then((res) => {
         const c = Object.assign({}, res.comment, { timeText: '刚刚' })
         this.setData({
@@ -73,7 +83,9 @@ Page({
       })
       .catch((e) => {
         this.setData({ submitting: false })
-        wx.showToast({ title: e.message || '发布失败', icon: 'none' })
+        if (e && e.message !== 'cancel' && e.message !== 'needBind') {
+          wx.showToast({ title: e.message || '发布失败', icon: 'none' })
+        }
       })
   },
 
@@ -90,5 +102,30 @@ Page({
   goBook() {
     if (!this.data.note.bookId) return
     wx.navigateTo({ url: '/pages/book/book?id=' + this.data.note.bookId })
+  },
+
+  copyForQQ() {
+    const n = this.data.note || {}
+    const text = '【丹书札记】' + (n.name || '') + ' 的读书笔记：' + (n.quote || n.thought || '')
+    wx.setClipboardData({
+      data: text,
+      success: () => wx.showToast({ title: '已复制，可粘贴到 QQ', icon: 'none' })
+    })
+  },
+
+  onShareAppMessage() {
+    const n = this.data.note || {}
+    return {
+      title: (n.quote || n.thought || '一条读书笔记').slice(0, 30),
+      path: '/pages/note/note?id=' + this.id
+    }
+  },
+
+  onShareTimeline() {
+    const n = this.data.note || {}
+    return {
+      title: (n.quote || n.thought || '一条读书笔记').slice(0, 30),
+      query: 'id=' + this.id
+    }
   }
 })

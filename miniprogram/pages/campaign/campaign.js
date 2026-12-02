@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 
 Page({
   data: {
@@ -58,15 +59,16 @@ Page({
       wx.showToast({ title: '已经报过名了', icon: 'none' })
       return
     }
-    if (this.data.signing) return
-    this.setData({ signing: true })
-    api
-      .call('event.signup', { eventId: e._id })
+    requireLogin()
       .then(() => {
-        const c = Object.assign({}, this.data.campaign)
-        c.events = [Object.assign({}, e, { signed: true, signupCount: e.signupCount + 1 })]
-        this.setData({ campaign: c, signing: false })
-        wx.showToast({ title: '报名成功', icon: 'none' })
+        if (this.data.signing) return
+        this.setData({ signing: true })
+        return api.call('event.signup', { eventId: e._id }).then(() => {
+          const c = Object.assign({}, this.data.campaign)
+          c.events = [Object.assign({}, e, { signed: true, signupCount: e.signupCount + 1 })]
+          this.setData({ campaign: c, signing: false })
+          wx.showToast({ title: '报名成功', icon: 'none' })
+        })
       })
       .catch(() => this.setData({ signing: false }))
   }

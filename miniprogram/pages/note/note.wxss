@@ -44,14 +44,26 @@
 
 .interact {
   display: flex;
-  gap: 48rpx;
+  gap: 30rpx;
   padding: 26rpx 0;
   border-top: 1rpx solid var(--line);
   border-bottom: 1rpx solid var(--line);
   font-size: 26rpx;
   color: var(--ink-3);
+  align-items: center;
 }
-.act { display: flex; align-items: center; gap: 8rpx; }
+.act { display: flex; align-items: center; gap: 8rpx; white-space: nowrap; }
+.share-btn {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font-size: 26rpx;
+  color: var(--red);
+  line-height: 1;
+}
+.share-btn::after { border: none; }
 
 .cmt-head { font-size: 28rpx; font-weight: 600; margin: 32rpx 0 8rpx; }
 .cmt { display: flex; gap: 18rpx; padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }

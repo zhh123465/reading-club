@@ -150,6 +150,80 @@ async function importChapter(event, { db, _, openid }) {
   return { ok: true, paragraphs: paras.length, minutes: doc.minutes }
 }
 
+async function exportExcel(event, { db, _, openid, cloud }) {
+  await __requireUser(openid, db, ['secretary', 'admin'])
+  const ExcelJS = require('exceljs')
+
+  const wb = new ExcelJS.Workbook()
+  wb.creator = '丹书札记'
+  wb.created = new Date()
+
+  const ws = wb.addWorksheet('笔记明细')
+  ws.columns = [
+    { header: '日期', key: 'date', width: 14 },
+    { header: '姓名', key: 'name', width: 12 },
+    { header: '身份', key: 'roleText', width: 10 },
+    { header: '支部', key: 'branch', width: 26 },
+    { header: '书目', key: 'bookTitle', width: 22 },
+    { header: '章节', key: 'chapterTitle', width: 18 },
+    { header: '摘录', key: 'quote', width: 40 },
+    { header: '想法', key: 'thought', width: 60 },
+    { header: '点赞', key: 'likeCount', width: 8 },
+    { header: '评论', key: 'commentCount', width: 8 }
+  ]
+  ws.getRow(1).font = { bold: true }
+
+  const notes = await db.collection('notes').where({ status: 'published' }).limit(1000).get()
+  notes.data
+    .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+    .forEach((n) => {
+      ws.addRow({
+        date: new Date(n.createdAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }),
+        name: n.name || '',
+        roleText: n.roleText || '',
+        branch: n.branch || '',
+        bookTitle: n.bookTitle || '',
+        chapterTitle: n.chapterTitle || '',
+        quote: (n.quote || '').replace(/\n/g, ' '),
+        thought: (n.thought || '').replace(/\n/g, ' '),
+        likeCount: n.likeCount || 0,
+        commentCount: n.commentCount || 0
+      })
+    })
+
+  const ws2 = wb.addWorksheet('积分')
+  ws2.columns = [
+    { header: '姓名', key: 'name', width: 12 },
+    { header: '学号', key: 'studentNo', width: 16 },
+    { header: '支部', key: 'branch', width: 26 },
+    { header: '身份', key: 'roleText', width: 10 },
+    { header: '积分', key: 'points', width: 10 },
+    { header: '累计阅读(秒)', key: 'totalSeconds', width: 16 }
+  ]
+  ws2.getRow(1).font = { bold: true }
+  const users = await db.collection('users').where({ status: 'active' }).limit(1000).get()
+  users.data
+    .sort((a, b) => (b.points || 0) - (a.points || 0))
+    .forEach((u) => {
+      ws2.addRow({
+        name: u.name || '',
+        studentNo: u.studentNo || '',
+        branch: u.branch || '',
+        roleText: u.roleText || '',
+        points: u.points || 0,
+        totalSeconds: u.totalSeconds || 0
+      })
+    })
+
+  const buffer = await wb.xlsx.writeBuffer()
+  const res = await cloud.uploadFile({
+    cloudPath: 'exports/notes-' + Date.now() + '.xlsx',
+    fileContent: Buffer.from(buffer)
+  })
+
+  return { fileID: res.fileID, notes: notes.data.length, users: users.data.length }
+}
+
 async function reviewNote(event, { db, _, openid }) {
   const admin = await __requireUser(openid, db, ['secretary', 'admin'])
   const res = await db.collection('notes').doc(event.id).get().catch(() => null)
@@ -172,5 +246,6 @@ module.exports = {
   'admin.stats': stats,
   'admin.auditNote': auditNote,
   'admin.reviewNote': reviewNote,
-  'admin.importChapter': importChapter
+  'admin.importChapter': importChapter,
+  'admin.export': exportExcel
 }

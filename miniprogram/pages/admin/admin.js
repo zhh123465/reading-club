@@ -50,11 +50,33 @@ Page({
   },
 
   exportData() {
-    wx.showModal({
-      title: '导出本周数据',
-      content: '正式版将生成 Excel（含笔记数、参与率、积分明细）。当前演示模式仅提示。',
-      showCancel: false
-    })
+    wx.showLoading({ title: '生成中', mask: true })
+    api
+      .call('admin.export')
+      .then((r) => {
+        wx.hideLoading()
+        wx.showLoading({ title: '下载中', mask: true })
+        return new Promise((resolve, reject) => {
+          wx.cloud.downloadFile({
+            fileID: r.fileID,
+            success: (res) => {
+              wx.hideLoading()
+              wx.openDocument({
+                filePath: res.tempFilePath,
+                fileType: 'xlsx',
+                showMenu: true,
+                success: () => resolve(),
+                fail: (e) => reject(e)
+              })
+            },
+            fail: (e) => reject(e)
+          })
+        })
+      })
+      .catch((e) => {
+        wx.hideLoading()
+        wx.showToast({ title: (e && e.message) || '导出失败', icon: 'none' })
+      })
   },
 
   goImport() {

@@ -2,6 +2,7 @@ const api = require('../../utils/api')
 
 Page({
   data: {
+    avatarUrl: '',
     name: '',
     studentNo: '',
     branches: ['文学院本科生党支部', '历史学院本科生党支部', '马克思主义学院研究生支部', '哲学学院本科生党支部'],
@@ -17,6 +18,7 @@ Page({
   },
 
   onName(e) { this.setData({ name: e.detail.value }) },
+  onChooseAvatar(e) { this.setData({ avatarUrl: e.detail.avatarUrl }) },
   onNo(e) { this.setData({ studentNo: e.detail.value }) },
   onInvite(e) { this.setData({ invite: e.detail.value }) },
   onBranch(e) { this.setData({ branchIndex: Number(e.detail.value) }) },
@@ -34,7 +36,8 @@ Page({
         studentNo: d.studentNo.trim(),
         branch: d.branches[d.branchIndex],
         role: d.roles[d.roleIndex].key,
-        invite: d.invite.trim()
+        invite: d.invite.trim(),
+        avatarUrl: d.avatarUrl
       })
       .then((res) => {
         getApp().globalData.user = res.user
