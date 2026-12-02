@@ -173,6 +173,17 @@ exports.main = async (event) => {
 
   const createdCollections = await ensureCollections()
 
+  if (event.action === 'grant') {
+    const studentNo = String(event.studentNo || '')
+    const role = ['secretary', 'admin'].indexOf(event.role) >= 0 ? event.role : 'admin'
+    const res = await db.collection('users').where({ studentNo }).limit(1).get()
+    if (!res.data.length) return { code: 404, message: '用户不存在，请先在小程序里绑定' }
+    await db.collection('users').doc(res.data[0]._id).update({
+      data: { role, roleText: role === 'admin' ? '管理员' : '支部书记' }
+    })
+    return { code: 0, data: { ok: true, name: res.data[0].name, role } }
+  }
+
   if (event.action === 'chapters') {
     const all = await db.collection('chapters').limit(1000).get()
     for (const c of all.data) {
