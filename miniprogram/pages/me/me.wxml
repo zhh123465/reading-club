@@ -18,7 +18,8 @@
 
   <block wx:else>
   <view class="head">
-    <view class="avatar avatar-lg">{{user.name[0]}}</view>
+    <image wx:if="{{user.avatarUrl}}" class="avatar avatar-lg" src="{{user.avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar avatar-lg">{{user.name[0] || '书'}}</view>
     <view class="grow">
       <view class="h2">{{user.name}}</view>
       <view class="tiny mt8">{{user.branch}} · {{user.roleText}}</view>
@@ -82,6 +83,10 @@
     <view class="menu-i" bindtap="about">
       <text class="menu-k">关于丹书札记</text>
       <text class="tiny">v0.1.0 ›</text>
+    </view>
+    <view class="menu-i" bindtap="goEdit">
+      <text class="menu-k">编辑资料</text>
+      <text class="tiny">昵称 · 头像 · 学号 ›</text>
     </view>
     <view class="menu-i" bindtap="logout">
       <text class="menu-k" style="color: var(--red)">退出登录</text>

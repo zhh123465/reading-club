@@ -173,6 +173,17 @@ exports.main = async (event) => {
 
   const createdCollections = await ensureCollections()
 
+  if (event.action === 'patchUser') {
+    const openid = String(event.openid || '')
+    if (!openid) return { code: 400, message: '缺少 openid' }
+    const res = await db.collection('users').where({ openid }).limit(1).get()
+    if (!res.data.length) return { code: 404, message: '用户不存在' }
+    const patch = Object.assign({}, event.data || {})
+    if (patch.role) patch.roleText = patch.role === 'admin' ? '管理员' : patch.role === 'secretary' ? '支部书记' : patch.roleText || ''
+    await db.collection('users').doc(res.data[0]._id).update({ data: patch })
+    return { code: 0, data: { ok: true } }
+  }
+
   if (event.action === 'grant') {
     const studentNo = String(event.studentNo || '')
     const role = ['secretary', 'admin'].indexOf(event.role) >= 0 ? event.role : 'admin'

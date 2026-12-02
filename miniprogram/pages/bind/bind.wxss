@@ -1,16 +1,39 @@
 .picker { display: flex; align-items: center; justify-content: space-between; }
-.avatar-row { display: flex; align-items: center; gap: 20rpx; }
+
+.avatar-row { display: flex; align-items: center; gap: 24rpx; }
 .avatar-btn {
-  width: 120rpx;
-  height: 120rpx;
+  width: 128rpx;
+  height: 128rpx;
+  min-width: 128rpx;
   padding: 0;
   margin: 0;
   border-radius: 50%;
   overflow: hidden;
   background: var(--paper-2);
   border: 1rpx solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 .avatar-btn::after { border: none; }
-.avatar-img { width: 100%; height: 100%; }
-.avatar-ph { font-size: 24rpx; color: var(--ink-3); line-height: 120rpx; text-align: center; }
+.avatar-img { width: 128rpx; height: 128rpx; display: block; }
+.avatar-ph { font-size: 22rpx; color: var(--ink-3); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 40rpx 0 24rpx;
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1rpx;
+  background: var(--line);
+}
+
 .tip { margin-top: 24rpx; font-size: 22rpx; color: var(--ink-3); line-height: 1.7; }

@@ -24,19 +24,11 @@ async function login(event, { openid, db }) {
 async function bind(event, { openid, db }) {
   const name = String(event.name || '').trim()
   const studentNo = String(event.studentNo || '').trim()
-  if (!name || name.length > 20) fail('姓名不合法')
-  if (!/^\d{6,12}$/.test(studentNo)) fail('学号格式不对')
+  if (!name || name.length > 20) fail('请填写姓名或微信昵称')
+  if (studentNo && !/^\d{6,20}$/.test(studentNo)) fail('学号格式不对')
 
   const role = ['visitor', 'activist', 'member'].indexOf(event.role) >= 0 ? event.role : 'visitor'
-  const branch = String(event.branch || '').slice(0, 40)
-  if (!branch) fail('请选择支部')
-
-  // 邀请码存在 config/invite 文档里，未配置时默认需要审核
-  let autoActive = false
-  try {
-    const cfg = await db.collection('config').doc('invite').get()
-    if (cfg.data && cfg.data.code && cfg.data.code === String(event.invite || '').trim()) autoActive = true
-  } catch (e) {}
+  const branch = String(event.branch || '未分组').slice(0, 40)
 
   const exists = await getUser(openid, db)
   const doc = {
@@ -62,6 +54,31 @@ async function bind(event, { openid, db }) {
   return { user: Object.assign({ _id: add._id, points: 0 }, doc) }
 }
 
+/** 微信一键登录：只同步昵称/头像，学号支部留空，后续可在「我的」补 */
+async function quickBind(event, { openid, db }) {
+  const name = String(event.name || '微信用户').trim().slice(0, 20) || '微信用户'
+  const exists = await getUser(openid, db)
+  const doc = {
+    openid,
+    name,
+    studentNo: exists ? exists.studentNo || '' : '',
+    branch: exists ? exists.branch || '未分组' : '未分组',
+    role: exists ? exists.role : 'visitor',
+    roleText: exists ? exists.roleText : ROLE_TEXT.visitor,
+    avatarUrl: String(event.avatarUrl || (exists && exists.avatarUrl) || '').slice(0, 300),
+    status: 'active',
+    updatedAt: new Date()
+  }
+  if (exists) {
+    await db.collection('users').doc(exists._id).update({ data: doc })
+    return { user: Object.assign({}, exists, doc) }
+  }
+  const add = await db.collection('users').add({
+    data: Object.assign({ points: 0, totalSeconds: 0, createdAt: new Date() }, doc)
+  })
+  return { user: Object.assign({ _id: add._id, points: 0 }, doc) }
+}
+
 async function unbind(event, { openid, db }) {
   const u = await getUser(openid, db)
   if (u) await db.collection('users').doc(u._id).remove()
@@ -71,6 +88,7 @@ async function unbind(event, { openid, db }) {
 module.exports = {
   'auth.login': login,
   'auth.bind': bind,
+  'auth.quickBind': quickBind,
   'auth.unbind': unbind,
   __getUser: getUser,
   __requireUser: requireUser,

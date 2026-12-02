@@ -104,6 +104,10 @@ Page({
     wx.navigateTo({ url: '/pages/admin/admin' })
   },
 
+  goEdit() {
+    wx.navigateTo({ url: '/pages/bind/bind' })
+  },
+
   about() {
     wx.showModal({
       title: '丹书札记',
