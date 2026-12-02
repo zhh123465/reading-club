@@ -62,7 +62,7 @@
       <text class="tiny">›</text>
     </view>
     <view class="menu-i" bindtap="about">
-      <text class="menu-k">关于丹书小筑</text>
+      <text class="menu-k">关于丹书札记</text>
       <text class="tiny">v0.1.0 ›</text>
     </view>
   </view>

@@ -1,7 +1,7 @@
 {
   "name": "api",
   "version": "0.1.0",
-  "description": "丹书小筑业务接口",
+  "description": "丹书札记业务接口",
   "main": "index.js",
   "dependencies": {
     "wx-server-sdk": "~2.6.3"

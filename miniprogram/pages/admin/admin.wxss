@@ -41,3 +41,14 @@
 .dist-in { height: 100%; background: var(--red); }
 
 .note { margin-top: 26rpx; font-size: 22rpx; color: var(--ink-3); line-height: 1.7; }
+
+.import-tip {
+  margin-top: 24rpx;
+  padding: 22rpx;
+  border: 1rpx dashed var(--red-line);
+  border-radius: 16rpx;
+  color: var(--red);
+  font-size: 26rpx;
+  text-align: center;
+  background: #fff;
+}

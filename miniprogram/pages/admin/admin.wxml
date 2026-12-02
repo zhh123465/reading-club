@@ -8,6 +8,8 @@
       <view class="btn btn-ghost btn-sm" bindtap="exportData">导出</view>
     </view>
 
+    <view class="import-tip" bindtap="goImport">＋ 导入章节全文（授权文本）</view>
+
     <view class="kpis">
       <view class="kpi"><view class="tiny">待审</view><view class="kpi-n">{{stats.pending}}</view></view>
       <view class="kpi"><view class="tiny">今日发布</view><view class="kpi-n">{{stats.todayNotes}}</view></view>

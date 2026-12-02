@@ -10,7 +10,7 @@ const CLOUD_ENV = 'reading-club-d3gpx2etbd9aca525'
 
 module.exports = {
   CLOUD_ENV,
-  APP_NAME: '丹书小筑',
+  APP_NAME: '丹书札记',
   VERSION: '0.1.0',
   // 阅读计时心跳间隔（毫秒）
   HEARTBEAT: 30000,

@@ -96,6 +96,60 @@ async function auditNote(event, { db, _, openid }) {
   return { ok: true, status: pass ? 'published' : 'rejected' }
 }
 
+async function importChapter(event, { db, _, openid }) {
+  const admin = await __requireUser(openid, db, ['secretary', 'admin'])
+  const bookId = String(event.bookId || '')
+  const idx = Number(event.idx) || 0
+  if (!bookId) fail('请选择书目')
+  if (idx < 1) fail('章节号不合法')
+
+  const content = String(event.content || '').trim()
+  if (content.length < 100) fail('正文太短，至少 100 字')
+  if (content.length > 200000) fail('单章正文过长')
+
+  const paras = content
+    .split(/\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  const doc = {
+    bookId,
+    idx,
+    title: String(event.title || '第 ' + idx + ' 章').slice(0, 60),
+    minutes: Math.max(1, Math.round(content.length / 400)),
+    paras,
+    excerpt: !!event.excerpt,
+    sourceNote: String(event.sourceNote || '').slice(0, 200),
+    updatedAt: new Date()
+  }
+
+  const exists = await db.collection('chapters').where({ bookId, idx }).limit(1).get()
+  if (exists.data.length) {
+    await db.collection('chapters').doc(exists.data[0]._id).update({ data: doc })
+  } else {
+    await db.collection('chapters').add({ data: Object.assign({ createdAt: new Date() }, doc) })
+  }
+
+  await db
+    .collection('books')
+    .doc(bookId)
+    .update({ data: { sourceType: 'full' } })
+    .catch(() => {})
+
+  await db.collection('auditLogs').add({
+    data: {
+      actorId: admin._id,
+      actorName: admin.name,
+      action: 'chapter.import',
+      targetType: 'chapter',
+      targetId: bookId + '#' + idx,
+      detail: doc.title + ' · ' + paras.length + ' 段',
+      createdAt: new Date()
+    }
+  })
+
+  return { ok: true, paragraphs: paras.length, minutes: doc.minutes }
+}
+
 async function reviewNote(event, { db, _, openid }) {
   const admin = await __requireUser(openid, db, ['secretary', 'admin'])
   const res = await db.collection('notes').doc(event.id).get().catch(() => null)
@@ -117,5 +171,6 @@ async function reviewNote(event, { db, _, openid }) {
 module.exports = {
   'admin.stats': stats,
   'admin.auditNote': auditNote,
-  'admin.reviewNote': reviewNote
+  'admin.reviewNote': reviewNote,
+  'admin.importChapter': importChapter
 }

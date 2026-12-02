@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="wrap mt16">
+    <view class="h3">把授权文本粘贴进来</view>
+    <view class="tiny mt8">按段落换行，一行一段。导入后自动计算阅读时长，阅读器里可直接翻页。</view>
+
+    <view class="field mt16">
+      <view class="label">书目</view>
+      <picker mode="selector" range="{{books}}" range-key="title" value="{{bookIndex}}" bindchange="onBook">
+        <view class="input picker">{{books[bookIndex].title || '请选择'}}<text class="tiny">›</text></view>
+      </picker>
+    </view>
+
+    <view class="row gap12">
+      <view class="field grow">
+        <view class="label">章节号</view>
+        <input class="input" type="number" value="{{idx}}" bindinput="onIdx" />
+      </view>
+      <view class="field" style="flex: 2">
+        <view class="label">章节标题</view>
+        <input class="input" value="{{title}}" placeholder="如：资产者和无产者" bindinput="onTitle" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">正文</view>
+      <textarea class="textarea" style="min-height: 520rpx" value="{{content}}" placeholder="粘贴全文，段落之间换行" bindinput="onContent" />
+      <view class="counter">{{content.length}} 字</view>
+    </view>
+
+    <view class="field">
+      <view class="label">来源与授权说明</view>
+      <input class="input" value="{{sourceNote}}" placeholder="如：人民出版社 2018 年版，学院授权使用" bindinput="onSource" />
+    </view>
+
+    <view class="field row between">
+      <text class="label" style="margin: 0">这是节选</text>
+      <switch checked="{{excerpt}}" bindchange="onExcerpt" color="#A32A25" />
+    </view>
+
+    <view wx:if="{{result}}" class="ok-tip">{{result}}</view>
+
+    <view class="btn btn-primary btn-block mt16" bindtap="submit">导入到数据库</view>
+    <view class="tiny mt16">仅支部书记 / 组织员可操作。导入会覆盖同书同章号的旧内容，并写入审计日志。</view>
+  </view>
+</view>

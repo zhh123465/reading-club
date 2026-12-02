@@ -55,5 +55,9 @@ Page({
       content: '正式版将生成 Excel（含笔记数、参与率、积分明细）。当前演示模式仅提示。',
       showCancel: false
     })
+  },
+
+  goImport() {
+    wx.navigateTo({ url: '/pages/admin-import/admin-import' })
   }
 })

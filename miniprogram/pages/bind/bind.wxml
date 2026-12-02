@@ -1,6 +1,6 @@
 <view class="page">
   <view class="wrap mt16">
-    <view class="h1">欢迎来到丹书小筑</view>
+    <view class="h1">欢迎来到丹书札记</view>
     <view class="body mt8">首次使用需要核对身份。信息只用于内容归属和学习档案，不会对外展示学号。</view>
 
     <view class="field mt16">

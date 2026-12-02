@@ -5,7 +5,7 @@
     <view class="reader" bindtap="onTapContent">
       <view class="r-book">{{book.title}} · 第 {{idx}} / {{total}} 章</view>
       <view class="h2">{{chapter.title}}</view>
-      <view class="r-meta">约 {{chapter.minutes}} 分钟 · 长按任意段落可摘录</view>
+      <view class="r-meta">约 {{chapter.minutes}} 分钟 · 长按任意段落可摘录{{chapter.excerpt ? ' · 节选' : ''}}</view>
 
       <view
         class="para"

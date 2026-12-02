@@ -12,12 +12,13 @@
     "pages/checkin/checkin",
     "pages/rank/rank",
     "pages/bind/bind",
-    "pages/admin/admin"
+    "pages/admin/admin",
+    "pages/admin-import/admin-import"
   ],
   "window": {
     "backgroundTextStyle": "dark",
     "navigationBarBackgroundColor": "#FAF6EE",
-    "navigationBarTitleText": "丹书小筑",
+    "navigationBarTitleText": "丹书札记",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#FAF6EE"
   },
