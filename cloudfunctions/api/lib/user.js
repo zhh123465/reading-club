@@ -62,9 +62,16 @@ async function bind(event, { openid, db }) {
   return { user: Object.assign({ _id: add._id, points: 0 }, doc) }
 }
 
+async function unbind(event, { openid, db }) {
+  const u = await getUser(openid, db)
+  if (u) await db.collection('users').doc(u._id).remove()
+  return { ok: true }
+}
+
 module.exports = {
   'auth.login': login,
   'auth.bind': bind,
+  'auth.unbind': unbind,
   __getUser: getUser,
   __requireUser: requireUser,
   __ROLE_TEXT: ROLE_TEXT

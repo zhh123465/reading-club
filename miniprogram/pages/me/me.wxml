@@ -87,6 +87,10 @@
       <text class="menu-k" style="color: var(--red)">退出登录</text>
       <text class="tiny">›</text>
     </view>
+    <view class="menu-i" bindtap="resetAccount">
+      <text class="menu-k">清除本机绑定</text>
+      <text class="tiny">换微信测试用 ›</text>
+    </view>
   </view>
 
   <view style="height: 60rpx"></view>

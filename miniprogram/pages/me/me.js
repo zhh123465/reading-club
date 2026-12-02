@@ -134,5 +134,28 @@ Page({
         })
       }
     })
+  },
+
+  resetAccount() {
+    wx.showModal({
+      title: '清除本机绑定',
+      content: '会删除当前微信在本小程序里的身份与学习记录，下次进入需要重新填写姓名学号。仅用于换号测试，正式使用请谨慎。',
+      confirmText: '清除',
+      success: (r) => {
+        if (!r.confirm) return
+        wx.showLoading({ title: '处理中', mask: true })
+        api
+          .call('auth.unbind')
+          .then(() => {
+            wx.hideLoading()
+            require('../../utils/session').logout()
+            wx.reLaunch({ url: '/pages/index/index' })
+          })
+          .catch((e) => {
+            wx.hideLoading()
+            wx.showToast({ title: (e && e.message) || '操作失败', icon: 'none' })
+          })
+      }
+    })
   }
 })
