@@ -4,8 +4,9 @@ function byTime(a, b) {
   return new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
 }
 
-async function home(event, { db, _ , openid }) {
-  const user = await __requireUser(openid, db)
+async function home(event, { db, _, openid }) {
+  const userRes = await db.collection('users').where({ openid }).limit(1).get()
+  const user = userRes.data[0] || null
 
   const campaignRes = await db.collection('campaigns').where({ status: 'active' }).limit(5).get()
   const campaign = campaignRes.data.sort(byTime)[0] || null
@@ -13,12 +14,16 @@ async function home(event, { db, _ , openid }) {
   if (campaign) {
     const topics = await db.collection('campaignTopics').where({ campaignId: campaign._id }).limit(10).get()
     campaign.topics = topics.data.sort((a, b) => (b.week || 0) - (a.week || 0)).slice(0, 1)
-    const progress = await db
-      .collection('campaignProgress')
-      .doc(campaign._id + '_' + user._id)
-      .get()
-      .catch(() => null)
-    campaign.myProgress = progress && progress.data ? progress.data.chapterIdx : 0
+    if (user) {
+      const progress = await db
+        .collection('campaignProgress')
+        .doc(campaign._id + '_' + user._id)
+        .get()
+        .catch(() => null)
+      campaign.myProgress = progress && progress.data ? progress.data.chapterIdx : 0
+    } else {
+      campaign.myProgress = 0
+    }
   }
 
   const recommend = await db.collection('books').where({ status: 'online' }).limit(20).get()

@@ -1,9 +1,5 @@
 const api = require('./api')
-
-function currentUser() {
-  const app = getApp()
-  return (app && app.globalData && app.globalData.user) || null
-}
+const { setLoggedOut, currentUser } = require('./session')
 
 function isLoggedIn() {
   const u = currentUser()
@@ -19,6 +15,7 @@ function login() {
       cancelText: '先逛逛',
       success(res) {
         if (!res.confirm) return reject(new Error('cancel'))
+        setLoggedOut(false)
         wx.showLoading({ title: '登录中', mask: true })
         wx.login({
           success() {

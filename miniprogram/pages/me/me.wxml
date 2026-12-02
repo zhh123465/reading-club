@@ -1,4 +1,22 @@
 <view class="page">
+  <view wx:if="{{guest}}" class="guest">
+    <view class="avatar avatar-lg">未</view>
+    <view class="h2 mt16">未登录</view>
+    <view class="tiny mt8">登录后可查看学习档案、书架和积分</view>
+    <view class="btn btn-primary mt16" style="width: 60%" bindtap="goLogin">微信登录</view>
+    <view class="menu mt16" style="width: 100%">
+      <view class="menu-i" bindtap="privacy">
+        <text class="menu-k">隐私与协议</text>
+        <text class="tiny">›</text>
+      </view>
+      <view class="menu-i" bindtap="about">
+        <text class="menu-k">关于丹书札记</text>
+        <text class="tiny">v0.1.0 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:else>
   <view class="head">
     <view class="avatar avatar-lg">{{user.name[0]}}</view>
     <view class="grow">
@@ -72,4 +90,5 @@
   </view>
 
   <view style="height: 60rpx"></view>
+  </block>
 </view>

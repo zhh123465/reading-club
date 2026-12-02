@@ -24,6 +24,7 @@
 .shelf-i { display: inline-block; width: 150rpx; margin-right: 24rpx; vertical-align: top; }
 
 .menu { margin-top: 40rpx; background: #fff; border-top: 1rpx solid var(--line); border-bottom: 1rpx solid var(--line); }
+.guest { display: flex; flex-direction: column; align-items: center; padding: 120rpx 48rpx; }
 .menu-i {
   display: flex;
   align-items: center;

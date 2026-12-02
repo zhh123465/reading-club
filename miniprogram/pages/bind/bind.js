@@ -1,4 +1,5 @@
 const api = require('../../utils/api')
+const { setLoggedOut } = require('../../utils/session')
 
 Page({
   data: {
@@ -40,6 +41,7 @@ Page({
         avatarUrl: d.avatarUrl
       })
       .then((res) => {
+        setLoggedOut(false)
         getApp().globalData.user = res.user
         wx.showToast({ title: '已完成绑定', icon: 'none' })
         setTimeout(() => wx.switchTab({ url: '/pages/index/index' }), 700)

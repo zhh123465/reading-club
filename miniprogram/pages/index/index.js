@@ -32,22 +32,28 @@ Page({
 
   load() {
     return ensureUser()
-      .then(() =>
-        Promise.all([api.call('home.get'), api.call('checkin.status')])
-      )
-      .then(([home, checkin]) => {
+      .then(() => {
+        const logged = require('../../utils/auth').isLoggedIn()
+        return Promise.all([
+          api.call('home.get'),
+          logged ? api.call('checkin.status') : Promise.resolve(null)
+        ]).then(([home, checkin]) => ({ home, checkin, logged }))
+      })
+      .then(({ home, checkin, logged }) => {
         this.setData({
           loading: false,
-          user: home.user,
-          campaign: Object.assign({}, home.campaign, {
-            coverBook: { title: home.campaign.bookTitle, color: 'c1' }
-          }),
-          notes: home.notes,
-          recommend: home.recommend,
-          quote: home.quote,
-          checkin: Object.assign({}, checkin, {
-            durationText: fmtDuration(checkin.seconds)
-          })
+          user: logged ? home.user || {} : {},
+          campaign: home.campaign
+            ? Object.assign({}, home.campaign, {
+                coverBook: { title: home.campaign.bookTitle, color: 'c1' }
+              })
+            : null,
+          notes: home.notes || [],
+          recommend: home.recommend || [],
+          quote: home.quote || {},
+          checkin: checkin
+            ? Object.assign({}, checkin, { durationText: fmtDuration(checkin.seconds) })
+            : { durationText: '未登录', streak: 0, points: 0, checked: false, seconds: 0 }
         })
       })
       .catch((e) => {
@@ -57,6 +63,8 @@ Page({
   },
 
   loadCheckin() {
+    const auth = require('../../utils/auth')
+    if (!auth.isLoggedIn()) return
     api.call('checkin.status').then((c) => {
       this.setData({ checkin: Object.assign({}, c, { durationText: fmtDuration(c.seconds) }) })
     })

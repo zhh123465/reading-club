@@ -1,10 +1,12 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
+const { requireLogin } = require('../../utils/auth')
 const { fmtDuration } = require('../../utils/format')
 
 Page({
   data: {
     loading: true,
+    guest: false,
     user: { name: '', branch: '', roleText: '' },
     stats: {},
     durationText: '0 分钟',
@@ -13,7 +15,23 @@ Page({
   },
 
   onLoad() {
-    ensureUser().then(() => this.load())
+    const auth = require('../../utils/auth')
+    if (!auth.isLoggedIn()) {
+      this.setData({ loading: false, guest: true })
+      return
+    }
+    requireLogin()
+      .then(() => this.load())
+      .catch(() => this.setData({ loading: false, guest: true }))
+  },
+
+  goLogin() {
+    requireLogin()
+      .then(() => {
+        this.setData({ guest: false, loading: true })
+        this.load()
+      })
+      .catch(() => {})
   },
 
   onShow() {
@@ -109,7 +127,7 @@ Page({
       confirmText: '退出',
       success: (r) => {
         if (!r.confirm) return
-        getApp().globalData.user = null
+        require('../../utils/session').logout()
         wx.reLaunch({
           url: '/pages/index/index',
           success: () => wx.showToast({ title: '已退出', icon: 'none' })
