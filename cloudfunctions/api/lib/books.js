@@ -30,7 +30,15 @@ async function detail(event, { db }) {
     .where({ bookId: event.id, status: 'published', visibility: 'all' })
     .limit(10)
     .get()
-  return { book, notes: notes.data.slice(0, 3) }
+  const chapters = await db
+    .collection('chapters')
+    .where({ bookId: event.id })
+    .limit(50)
+    .get()
+  const list = chapters.data
+    .sort((a, b) => (a.idx || 0) - (b.idx || 0))
+    .map((c) => ({ idx: c.idx, title: c.title, minutes: c.minutes }))
+  return { book: Object.assign({}, book, { chapters: list }), notes: notes.data.slice(0, 3) }
 }
 
 async function chapter(event, { db }) {

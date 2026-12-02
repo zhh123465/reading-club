@@ -5,7 +5,8 @@ const PAGES = [
   ['notes', '/pages/notes/notes'],
   ['checkin', '/pages/checkin/checkin'],
   ['me', '/pages/me/me'],
-  ['library', '/pages/library/library']
+  ['library', '/pages/library/library'],
+  ['campaign', '/pages/campaign/campaign']
 ]
 
 ;(async () => {

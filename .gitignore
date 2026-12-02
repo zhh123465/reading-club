@@ -13,6 +13,9 @@ design/shots/_full.png
 *.key
 .env
 
+# 预览二维码（临时）
+design/preview-qr.png
+
 # 脚本日志
 tools/*.log
 tools/*.err

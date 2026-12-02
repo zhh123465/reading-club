@@ -88,7 +88,7 @@ Page({
 
   about() {
     wx.showModal({
-      title: '薪火书阁',
+      title: '丹书小筑',
       content: '学院共读与学习分享平台。\n版本 0.1.0\n\n愿你在这里读到的不只是书，还有人。',
       showCancel: false
     })
