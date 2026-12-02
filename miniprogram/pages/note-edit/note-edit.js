@@ -1,6 +1,7 @@
 const api = require('../../utils/api')
 const { ensureUser } = require('../../utils/session')
 const { requireLogin } = require('../../utils/auth')
+const { ensurePrivacy } = require('../../utils/privacy')
 
 Page({
   data: {
@@ -58,18 +59,22 @@ Page({
 
   chooseImage() {
     const that = this
-    wx.chooseMedia({
-      count: 3 - this.data.images.length,
-      mediaType: ['image'],
-      sizeType: ['compressed'],
-      success(res) {
-        const paths = res.tempFiles.map((f) => f.tempFilePath)
-        that.setData({ images: that.data.images.concat(paths).slice(0, 3) })
-      },
-      fail() {
-        wx.showToast({ title: '未选择图片', icon: 'none' })
-      }
-    })
+    ensurePrivacy()
+      .then(() => {
+        wx.chooseMedia({
+          count: 3 - that.data.images.length,
+          mediaType: ['image'],
+          sizeType: ['compressed'],
+          success(res) {
+            const paths = res.tempFiles.map((f) => f.tempFilePath)
+            that.setData({ images: that.data.images.concat(paths).slice(0, 3) })
+          },
+          fail() {
+            wx.showToast({ title: '未选择图片', icon: 'none' })
+          }
+        })
+      })
+      .catch(() => wx.showToast({ title: '请先同意隐私协议', icon: 'none' }))
   },
 
   removeImage(e) {

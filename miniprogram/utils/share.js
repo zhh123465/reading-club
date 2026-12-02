@@ -1,4 +1,5 @@
 const api = require('./api')
+const { ensurePrivacy } = require('./privacy')
 
 /** 生成可粘贴到 QQ 的小程序链接；失败时退化为小程序码 */
 function shareToQQ(path, query) {
@@ -21,31 +22,38 @@ function shareToQQ(path, query) {
       }
 
       wx.showLoading({ title: '下载小程序码', mask: true })
-      wx.cloud.downloadFile({
-        fileID: r.fileID,
-        success: (res) => {
-          wx.hideLoading()
-          wx.saveImageToPhotosAlbum({
-            filePath: res.tempFilePath,
-            success: () =>
-              wx.showModal({
-                title: '已保存到相册',
-                content: '把小程序码发到 QQ，对方用微信扫码即可打开。',
-                showCancel: false
-              }),
-            fail: () =>
-              wx.showModal({
-                title: '保存失败',
-                content: '请在微信设置里允许「保存到相册」后重试。',
-                showCancel: false
+      ensurePrivacy()
+        .then(() => {
+          wx.cloud.downloadFile({
+            fileID: r.fileID,
+            success: (res) => {
+              wx.hideLoading()
+              wx.saveImageToPhotosAlbum({
+                filePath: res.tempFilePath,
+                success: () =>
+                  wx.showModal({
+                    title: '已保存到相册',
+                    content: '把小程序码发到 QQ，对方用微信扫码即可打开。',
+                    showCancel: false
+                  }),
+                fail: () =>
+                  wx.showModal({
+                    title: '保存失败',
+                    content: '请在微信设置里允许「保存到相册」后重试。',
+                    showCancel: false
+                  })
               })
+            },
+            fail: () => {
+              wx.hideLoading()
+              wx.showToast({ title: '下载失败', icon: 'none' })
+            }
           })
-        },
-        fail: () => {
+        })
+        .catch(() => {
           wx.hideLoading()
-          wx.showToast({ title: '下载失败', icon: 'none' })
-        }
-      })
+          wx.showToast({ title: '请先同意隐私协议', icon: 'none' })
+        })
     })
     .catch((e) => {
       wx.hideLoading()

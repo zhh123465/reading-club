@@ -173,6 +173,42 @@ exports.main = async (event) => {
 
   const createdCollections = await ensureCollections()
 
+  if (event.action === 'reset') {
+    const targets = [
+      'notes',
+      'comments',
+      'likes',
+      'shelves',
+      'dailyStats',
+      'checkins',
+      'pointsLogs',
+      'signups',
+      'reports',
+      'auditLogs',
+      'campaignProgress'
+    ]
+    const removed = {}
+    for (const name of targets) {
+      let n = 0
+      while (true) {
+        const res = await db.collection(name).limit(100).get().catch(() => ({ data: [] }))
+        if (!res.data.length) break
+        for (const doc of res.data) {
+          await db.collection(name).doc(doc._id).remove().catch(() => {})
+        }
+        n += res.data.length
+        if (n > 5000) break
+      }
+      removed[name] = n
+    }
+
+    const users = await db.collection('users').limit(1000).get()
+    for (const u of users.data) {
+      await db.collection('users').doc(u._id).update({ data: { points: 0, totalSeconds: 0 } })
+    }
+    return { code: 0, data: { removed, users: users.data.length } }
+  }
+
   if (event.action === 'patchUser') {
     const openid = String(event.openid || '')
     if (!openid) return { code: 400, message: '缺少 openid' }
